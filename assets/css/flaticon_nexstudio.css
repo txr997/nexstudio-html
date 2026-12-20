@@ -1,0 +1,94 @@
+
+@font-face {
+    font-family: "flaticon_nexstudio";
+    src: url("../fonts/flaticon_nexstudio.woff2?330b31e2cb488c5a5b389ebc05386161") format("woff2"),
+url("../fonts/flaticon_nexstudio.woff?330b31e2cb488c5a5b389ebc05386161") format("woff"),
+url("../fonts/flaticon_nexstudio.eot?330b31e2cb488c5a5b389ebc05386161#iefix") format("embedded-opentype"),
+url("../fonts/flaticon_nexstudio.ttf?330b31e2cb488c5a5b389ebc05386161") format("truetype"),
+url("../fonts/flaticon_nexstudio.svg?330b31e2cb488c5a5b389ebc05386161#flaticon_nexstudio") format("svg")
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon_nexstudio !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.flaticon-dots:before {
+    content: "\f101";
+}
+.flaticon-facebook:before {
+    content: "\f102";
+}
+.flaticon-instagram:before {
+    content: "\f103";
+}
+.flaticon-linkedin:before {
+    content: "\f104";
+}
+.flaticon-open-menu:before {
+    content: "\f105";
+}
+.flaticon-up-right-arrow:before {
+    content: "\f106";
+}
+.flaticon-up-right-arrow-1:before {
+    content: "\f107";
+}
+.flaticon-turn-down:before {
+    content: "\f108";
+}
+.flaticon-right:before {
+    content: "\f109";
+}
+.flaticon-up-right-arrow-2:before {
+    content: "\f10a";
+}
+.flaticon-turn-right:before {
+    content: "\f10b";
+}
+.flaticon-add:before {
+    content: "\f10c";
+}
+.flaticon-dot-arrow:before {
+    content: "\f10d";
+}
+.flaticon-quote:before {
+    content: "\f10e";
+}
+.flaticon-star:before {
+    content: "\f10f";
+}
+.flaticon-user:before {
+    content: "\f110";
+}
+.flaticon-mail:before {
+    content: "\f111";
+}
+.flaticon-ringing:before {
+    content: "\f112";
+}
+.flaticon-bubble-chat:before {
+    content: "\f113";
+}
+.flaticon-menu-1:before {
+    content: "\f114";
+}
+.flaticon-menu-2:before {
+    content: "\f115";
+}
+.flaticon-shape:before {
+    content: "\f116";
+}
+.flaticon-fan:before {
+    content: "\f117";
+}
+.flaticon-text:before {
+    content: "\f118";
+}
+

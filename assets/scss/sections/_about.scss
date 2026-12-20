@@ -1,0 +1,397 @@
+@use '../abstracts/variables' as *;
+
+/*
+    about-start
+*/
+
+// about-1 — right-aligned big title, copy column at 630, the man bottom-left in a blurred colour circle, 3 feature cards over him
+.ns-about-1-area {
+    --ns-about-col: 630px;
+
+    position: relative;
+    z-index: 1;
+    padding: 132px 0 130px;
+    background-color: var(--ns-clr-bg-1);
+    overflow: hidden;
+
+    @media #{$xxl} {
+        --ns-about-col: 560px;
+
+        padding: 120px 0 120px;
+    }
+    @media #{$xl} {
+        --ns-about-col: 520px;
+
+        padding: 110px 0 110px;
+    }
+    @media #{$lg} {
+        --ns-about-col: 400px;
+
+        padding: 100px 0 100px;
+    }
+    @media #{$md} {
+        --ns-about-col: 0px;
+
+        padding: 90px 0 90px;
+    }
+    @media #{$xs} {
+        --ns-about-col: 0px;
+
+        padding: 70px 0 70px;
+    }
+}
+
+// head: subtitle top-left, lines 1–2 right-aligned, line 3 faded on the copy column
+.ns-about-1-head {
+    position: relative;
+    z-index: 2;
+
+    @media #{$md, $xs} {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+    }
+}
+
+.ns-about-1-subtitle {
+    position: absolute;
+    top: -4px;
+    left: 0;
+
+    @media #{$md, $xs} {
+        position: static;
+    }
+}
+
+.ns-about-1-title {
+    font-size: 100px;
+    line-height: 104px;
+    color: var(--ns-clr-h-1);
+
+    .line {
+        display: block;
+
+        & + .line {
+            margin-top: 6px;
+        }
+
+        &:is(.is-1, .is-2) {
+            text-align: right;
+        }
+
+        &:is(.is-3) {
+            margin-left: var(--ns-about-col);
+            color: rgb(255 255 255 / 48%);
+        }
+    }
+
+    @media #{$xxl} {
+        font-size: 92px;
+        line-height: 96px;
+    }
+    @media #{$xl} {
+        font-size: 80px;
+        line-height: 84px;
+    }
+    @media #{$lg} {
+        font-size: 64px;
+        line-height: 68px;
+    }
+    @media #{$md} {
+        font-size: 56px;
+        line-height: 60px;
+    }
+    @media #{$xs} {
+        font-size: 40px;
+        line-height: 44px;
+    }
+    @media #{$md, $xs} {
+        .line:is(.is-1, .is-2) {
+            text-align: left;
+        }
+    }
+}
+
+// 184x84 pill in a #111 8px ring, in em so it scales with the title
+.ns-about-1-title-img {
+    // flex, so the img isn't pushed down by the title's 104px line strut
+    display: inline-flex;
+    vertical-align: top;
+    width: 1.84em;
+    height: .84em;
+    margin: .1em 0 0 .24em;
+    border-radius: 100px;
+    box-shadow: 0 0 0 .08em var(--ns-clr-bg-2);
+}
+
+// content: two paragraphs + the button
+.ns-about-1-content {
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    margin: 32px 0 0 var(--ns-about-col);
+
+    .ns-pr-btn-1 {
+        margin-top: 32px;
+    }
+
+    @media #{$md, $xs} {
+        margin-top: 28px;
+    }
+}
+
+.ns-about-1-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    p {
+        margin: 0;
+    }
+}
+
+// man: 1103x1069 sitting on the section bottom, 291px left of the content column
+.ns-about-1-man {
+    position: absolute;
+    left: calc(50% - 991px);
+    bottom: 0;
+    width: 1103px;
+
+    @media #{$xxl} {
+        left: calc(50% - 910px);
+        width: 993px;
+    }
+    @media #{$xl} {
+        left: calc(50% - 791px);
+        width: 882px;
+    }
+    @media #{$lg} {
+        left: calc(50% - 672px);
+        width: 772px;
+    }
+    @media #{$md, $xs} {
+        position: relative;
+        left: auto;
+        width: min(100%, 620px);
+        margin: 40px auto 0;
+    }
+}
+
+.ns-about-1-man-img {
+    position: relative;
+    aspect-ratio: 1103 / 1069;
+}
+
+// glow: a 1110 circle of the colour image, blur 4; screen drops its dark grey so only the orange light shows, edge fades out (offsets relative to the man)
+.ns-about-1-glow {
+    position: absolute;
+    left: -29.56%;
+    top: 5.71%;
+    width: 100.63%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    filter: blur(4px);
+    mix-blend-mode: screen;
+    mask: radial-gradient(closest-side, rgb(0 0 0 / 85%) 25%, rgb(0 0 0 / 45%) 70%, transparent 100%);
+    pointer-events: none;
+    animation: nsAbout1GlowPulse 4s ease-in-out infinite;
+
+    &-img {
+        position: absolute;
+        left: .45%;
+        top: -14.41%;
+        width: 100.36%;
+        height: 133.69%;
+        animation: nsAbout1GlowDrift 9s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &-img {
+            animation: none;
+        }
+    }
+}
+
+// the light breathes (brightness) while the streaks drift slowly
+@keyframes nsAbout1GlowPulse {
+    0%, 100% { opacity: .75; filter: blur(4px) brightness(.9); }
+    50% { opacity: 1; filter: blur(4px) brightness(1.35); }
+}
+
+@keyframes nsAbout1GlowDrift {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.06) rotate(3deg); }
+}
+
+// features: 976 #111 frame, 6px inset, 3 cards with a 5px gap
+.ns-about-1-features {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 976px;
+    max-width: 100%;
+    margin: 104px 0 0 424px;
+    padding: 5px;
+    background-color: var(--ns-clr-bg-2);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 20px;
+
+    @media #{$xxl} {
+        margin: 96px 0 0 320px;
+    }
+    @media #{$xl} {
+        margin: 88px 0 0 140px;
+    }
+    @media #{$lg} {
+        width: 100%;
+        margin: 80px 0 0;
+    }
+    @media #{$md} {
+        width: 100%;
+        margin: -150px 0 0;
+    }
+    @media #{$xs} {
+        grid-template-columns: 1fr;
+        width: 100%;
+        margin: -90px 0 0;
+    }
+}
+
+// card: dark gradient + gradient hairline; lights up orange on hover
+.ns-about-1-feature {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-height: 246px;
+    padding: 28px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #262626 0%, #000 100%);
+    overflow: hidden;
+    transition: box-shadow .4s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        padding: 1px;
+        border-radius: inherit;
+        background: linear-gradient(180deg, rgb(255 255 255 / 14%), rgb(255 255 255 / 3%));
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        pointer-events: none;
+    }
+
+    // figma's blurred ellipses: orange bottom-right, a fainter one off the top-left
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            radial-gradient(60% 70% at 96% 100%, rgb(253 63 0 / 70%), transparent 72%),
+            radial-gradient(55% 45% at 14% -14%, rgb(253 63 0 / 42%), transparent 72%);
+        opacity: 0;
+        transition: opacity .5s ease;
+    }
+
+    &:hover {
+        box-shadow: 12px 12px 24px rgb(0 0 0 / 32%);
+
+        &::after {
+            opacity: 1;
+        }
+    }
+
+    &-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 52px;
+        height: 52px;
+        border: 5px solid var(--ns-clr-bg-2);
+        position: relative;
+        border-radius: 10px;
+        color: var(--ns-clr-pr-1);
+
+        // figma's inner shadow sits on the 5px ring: its outer edge (top / right) and the hole's edge (bottom / left)
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+        }
+
+        &::before {
+            inset: -5px;
+            border-radius: 10px;
+            box-shadow: inset 0 2px 1px rgb(253 63 0 / 60%), inset -1.25px 1px 1px rgb(253 63 0 / 60%);
+        }
+
+        &::after {
+            inset: 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 1px rgb(253 63 0 / 60%), -1.25px 1px 1px rgb(253 63 0 / 60%);
+        }
+
+        svg {
+            display: block;
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        p {
+            margin: 0;
+            color: rgb(255 255 255 / 72%);
+        }
+    }
+
+    &-title {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--ns-clr-h-1);
+    }
+
+    @media #{$lg} {
+        padding: 24px;
+    }
+    @media #{$md} {
+        gap: 22px;
+        padding: 20px;
+
+        &-title {
+            font-size: 22px;
+        }
+
+        &-body {
+            gap: 12px;
+        }
+    }
+    @media #{$xs} {
+        min-height: 0;
+        padding: 24px;
+
+        &-body {
+            gap: 12px;
+        }
+    }
+}
+
+/*
+    about-end
+*/

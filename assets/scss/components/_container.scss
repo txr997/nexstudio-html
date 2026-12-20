@@ -1,0 +1,17 @@
+/*
+    custom-container-start
+*/
+
+// 1424 less the 2 x 12px gutter = the 1400px content column of the 1920 design
+@media (min-width: 1600px) {
+    .container{
+        &.ns-container-1 {
+            max-width: 1424px;
+        }
+
+    }
+}
+
+/*
+    custom-container-end
+*/

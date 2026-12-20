@@ -1,0 +1,156 @@
+@use '../abstracts/variables' as *;
+
+/*
+    header-start
+*/
+
+// header-1 — sits over the hero; logo left, socials + menu pill right, the "available" tab hangs from the top center
+.ns-header-1-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    transition: transform .5s cubic-bezier(.18,.82,.41,1), background-color .3s ease;
+
+    // sticky (main-common.js): parked above the screen, comes down when scrolling up
+    &.wa_sticky {
+        position: fixed;
+        transform: translateY(-100%);
+        background-color: rgb(0 0 0 / 85%);
+        backdrop-filter: blur(12px);
+
+        .ns-header-1-tab {
+            display: none;
+        }
+
+        .ns-header-1-wrap {
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+    }
+
+    &.wa_sticky_show {
+        transform: translateY(0);
+    }
+}
+
+.ns-header-1 {
+
+    &-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 16px 24px;
+        transition: padding .3s ease;
+
+        @media #{$xs} {
+            padding: 14px 15px;
+        }
+    }
+
+    // 205 x 52
+    &-logo {
+        flex: none;
+        width: 205px;
+
+        @media #{$xs} {
+            width: 160px;
+        }
+    }
+
+    // the black tab: 318 x 52, its shape is the inline svg behind the text
+    &-tab {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 318px;
+        height: 52px;
+        padding-bottom: 4px;
+        transform: translateX(-50%);
+        pointer-events: none;
+
+        svg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            margin-top: -1px;
+        }
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+    }
+
+    &-status {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-family: var(--ns-font-1);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 20px;
+        color: var(--ns-clr-white);
+
+        // 16px soft ring + 8px green dot, pulsing
+        .dot {
+            position: relative;
+            flex: none;
+            width: 16px;
+            height: 16px;
+
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 4px;
+                border-radius: 50%;
+                background: var(--ns-clr-ac-1);
+            }
+
+            &::before {
+                inset: 0;
+                opacity: .3;
+                animation: ns-header-1-pulse 1.6s ease-out infinite;
+            }
+        }
+    }
+
+    &-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    &-social {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        @media #{$xs} {
+            display: none;
+        }
+    }
+}
+
+@keyframes ns-header-1-pulse {
+    0% {
+        transform: scale(.5);
+        opacity: .6;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/*
+    header-end
+*/

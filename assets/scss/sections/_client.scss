@@ -1,0 +1,170 @@
+@use '../abstracts/variables' as *;
+
+/*
+    client-start
+*/
+
+// client-1 — a 136 band under the hero: red-gold tint at the edges under a blurred dark ellipse, glowing lines top and bottom, logos as a marquee
+.ns-client-1-area {
+    position: relative;
+    z-index: 1;
+    padding: 36px 0;
+    background-color: var(--ns-clr-bg-2);
+    overflow: hidden;
+
+    // the red to gold tint: hidden until main.js adds is-inview, then a soft-edged mask rises from the bottom (no hard line) to .3
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: linear-gradient(90deg, #EF3D25 0%, #FAA318 100%);
+        opacity: 0;
+        // 3x tall mask: top third clear, soft middle, bottom third solid; sliding it up reveals with a feathered edge
+        mask: linear-gradient(to top, #000 33.3%, transparent 66.6%) 0 0 / 100% 300% no-repeat;
+    }
+
+    &.is-inview::before {
+        animation: nsClient1Glow 1.4s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::before {
+            opacity: .3;
+            mask: none;
+        }
+
+        &.is-inview::before {
+            animation: none;
+        }
+    }
+
+    // the lines: figma's radial (red at 36% to transparent orange) sampled on the line, fading out at both ends; 1px top (half of it sits above), 2px bottom
+    &::after {
+        --ns-client-line: linear-gradient(90deg, rgb(253 166 2 / 0%) 10.5%, rgb(242 113 9 / 34%) 25%, rgb(235 81 14 / 54%) 37.5%, rgb(233 69 16 / 62%) 50%, rgb(235 81 14 / 54%) 62.5%, rgb(242 113 9 / 34%) 75%, rgb(253 166 2 / 0%) 89.5%);
+
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background:
+            var(--ns-client-line) top / 100% 1px no-repeat,
+            var(--ns-client-line) bottom / 100% 2px no-repeat;
+        pointer-events: none;
+    }
+
+    @media #{$xs} {
+        padding: 30px 0;
+    }
+}
+
+.ns-client-1 {
+
+    // the dark ellipse over the tint: 1872 x 181 at y -90, 64px blur
+    &-shade {
+        position: absolute;
+        top: -90px;
+        left: 24px;
+        right: 24px;
+        z-index: -1;
+        height: 181px;
+        border-radius: 50%;
+        background: var(--ns-clr-bg-2);
+        filter: blur(64px);
+        pointer-events: none;
+    }
+
+    &-wrap {
+        display: flex;
+        align-items: center;
+        gap: 66px;
+
+        @media #{$lg, $md} {
+            gap: 40px;
+        }
+
+        @media #{$xs} {
+            flex-direction: column;
+            gap: 24px;
+        }
+    }
+
+    // Big Shoulders semibold 28/32: white line, grey line
+    &-title {
+        flex: none;
+        width: 240px;
+        font-family: var(--ns-font-2);
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 32px;
+        color: var(--ns-clr-white);
+
+        span {
+            display: block;
+            color: rgb(255 255 255 / 55%);
+        }
+
+        @media #{$lg, $md} {
+            width: 200px;
+            font-size: 24px;
+            line-height: 28px;
+        }
+
+        @media #{$xs} {
+            width: auto;
+            font-size: 24px;
+            line-height: 28px;
+            text-align: center;
+        }
+    }
+
+    &-logos {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+
+        @media #{$xs} {
+            width: 100%;
+        }
+    }
+
+    // the logos sit in a row inside the plugin's wrapper and .js-marquee boxes
+    &-track,
+    &-track .js-marquee-wrapper,
+    &-track .js-marquee {
+        display: flex;
+        flex: none;
+        align-items: center;
+    }
+
+    // 54 high row, 114 between logos, each at its own size; white at 68% as in the design, the logo's own orange on hover
+    &-logo {
+        display: flex;
+        align-items: center;
+        flex: none;
+        height: 54px;
+        margin-right: 114px;
+        opacity: .68;
+        filter: brightness(0) invert(1);
+        transition: opacity .4s ease, filter .4s ease;
+
+        &:hover {
+            opacity: 1;
+            filter: none;
+        }
+
+        @media #{$md, $xs} {
+            margin-right: 70px;
+        }
+    }
+}
+
+// tint's feathered edge rises from below the band as it fades in to the design's .3
+@keyframes nsClient1Glow {
+    0% { opacity: 0; mask-position: 0 0; }
+    100% { opacity: .3; mask-position: 0 100%; }
+}
+
+/*
+    client-end
+*/

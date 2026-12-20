@@ -1,0 +1,109 @@
+@use '../abstracts/variables' as *;
+
+/*
+    ns-preloader-1-start
+    the brand word fills with the red-orange gradient in a loop until the page is loaded; main.js fades it out
+*/
+
+html.ns-preloading {
+    overflow: hidden;
+    background: var(--ns-clr-bg-1);
+}
+
+.ns-preloader-1 {
+    --ns-load-t: 1.8s;
+
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    background: var(--ns-clr-bg-1);
+    will-change: opacity;
+
+    // the outline word and the gradient copy laid over it, clipped from the left
+    &-word {
+        position: relative;
+        font-family: var(--ns-font-2);
+        font-size: 120px;
+        font-weight: 800;
+        line-height: 0.8;
+        text-transform: uppercase;
+        color: transparent;
+        -webkit-text-stroke: 1px rgb(255 255 255 / 25%);
+
+        &::after {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            background: var(--ns-grad-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-stroke: 0;
+            animation: ns-preloader-1-fill var(--ns-load-t) cubic-bezier(.65, 0, .35, 1) infinite;
+        }
+
+        @media #{$md} {
+            font-size: 96px;
+        }
+
+        @media #{$xs} {
+            font-size: 64px;
+        }
+    }
+
+    // the thin line under the word
+    &-bar {
+        position: relative;
+        width: 200px;
+        height: 2px;
+        background: rgb(255 255 255 / 12%);
+        overflow: hidden;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--ns-grad-1);
+            transform-origin: left;
+            animation: ns-preloader-1-bar var(--ns-load-t) cubic-bezier(.65, 0, .35, 1) infinite;
+        }
+    }
+}
+
+@keyframes ns-preloader-1-fill {
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+    50% {
+        clip-path: inset(0 0 0 0);
+    }
+    100% {
+        clip-path: inset(0 0 0 100%);
+    }
+}
+
+@keyframes ns-preloader-1-bar {
+    0% {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+    50% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    50.01% {
+        transform-origin: right;
+    }
+    100% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+}
+
+/*
+    ns-preloader-1-end
+*/

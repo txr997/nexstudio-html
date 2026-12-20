@@ -1,0 +1,258 @@
+@use '../abstracts/variables' as *;
+
+/*
+    counter-start
+*/
+
+// counter-1 — full-bleed photo, the title top-left, a 2x2 stat grid locked to the right + bottom edges
+.ns-counter-1-area {
+    position: relative;
+    z-index: 1;
+    min-height: 870px;
+    padding: 110px 0 0;
+    background-color: var(--ns-clr-bg-1);
+    overflow: hidden;
+
+    // 3px radial line on the bottom edge (#FD3F00 to 45%), drawn in by is-inview like team-1's
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        height: 3px;
+        background: linear-gradient(90deg, transparent 0%, #FD3F00 27.5%, #FD3F00 72.5%, transparent 100%);
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    &.is-inview::after {
+        animation: nsTeam1LineIn 1.4s cubic-bezier(.16, 1, .3, 1) forwards, nsTeam1LineGlow 3s ease-in-out 1.4s infinite alternate;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &::after,
+        &.is-inview::after {
+            opacity: 1;
+            transform: none;
+            animation: none;
+        }
+    }
+
+    @media #{$xxl} {
+        min-height: 800px;
+    }
+    @media #{$xl} {
+        min-height: 720px;
+    }
+    @media #{$lg} {
+        min-height: 0;
+        padding-top: 100px;
+    }
+    @media #{$md} {
+        min-height: 0;
+        padding-top: 90px;
+    }
+    @media #{$xs} {
+        min-height: 0;
+        padding-top: 70px;
+    }
+}
+
+// photo pinned to the viewport (fixed attachment) while the section scrolls over it; touch browsers ignore fixed, so they scroll it
+.ns-counter-1-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    @media (hover: none) {
+        background-attachment: scroll;
+    }
+}
+
+.ns-counter-1-title {
+    max-width: 555px;
+    margin: 0;
+    font-family: var(--ns-font-2);
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 80px;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    color: var(--ns-clr-h-1);
+
+    @media #{$xxl} {
+        max-width: 500px;
+        font-size: 68px;
+        line-height: 72px;
+    }
+    @media #{$xl, $lg} {
+        max-width: 450px;
+        font-size: 60px;
+        line-height: 64px;
+    }
+    @media #{$md} {
+        max-width: 420px;
+        font-size: 56px;
+        line-height: 60px;
+    }
+    @media #{$xs} {
+        max-width: 320px;
+        font-size: 40px;
+        line-height: 44px;
+    }
+}
+
+// cells share 1px hairlines (figma's -1 spacing): top + left only, the right / bottom ones sit off the edges
+.ns-counter-1-grid {
+    position: absolute;
+    left: calc(50% + 61px);
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    @media #{$xxl} {
+        left: calc(50% + 20px);
+    }
+    @media #{$xl} {
+        left: calc(50% - 20px);
+    }
+    @media #{$lg, $md, $xs} {
+        position: relative;
+        left: auto;
+        margin: 80px 0 0 auto;
+    }
+    @media #{$lg} {
+        width: 76%;
+    }
+    @media #{$md} {
+        width: 88%;
+        margin-top: 60px;
+    }
+    @media #{$xs} {
+        width: calc(100% - 15px);
+        margin-top: 48px;
+    }
+}
+
+.ns-counter-1-item {
+    min-height: 280px;
+    padding: 52px 40px 52px 104px;
+    border-top: 1px solid rgb(255 255 255 / 16%);
+    border-left: 1px solid rgb(255 255 255 / 16%);
+    background-color: var(--ns-clr-bg-2);
+
+    &.is-1 {
+        border-top-left-radius: 52px;
+    }
+
+    // the empty 4th cell: #111 fading in from transparent so the photo shows at its top
+    &.is-fade {
+        background: linear-gradient(180deg, rgb(17 17 17 / 0%), rgb(17 17 17 / 85%));
+    }
+
+    @media #{$xxxl} {
+        padding-left: 72px;
+    }
+    @media #{$xxl} {
+        min-height: 250px;
+        padding: 44px 32px 44px 56px;
+    }
+    @media #{$xl, $lg, $md} {
+        min-height: 230px;
+        padding: 40px 28px 40px 40px;
+    }
+    @media #{$xs} {
+        min-height: 0;
+        padding: 28px 16px 28px 20px;
+
+        &.is-1 {
+            border-top-left-radius: 32px;
+        }
+    }
+}
+
+.ns-counter-1-number {
+    display: flex;
+    align-items: flex-start;
+    margin: 0 0 16px;
+    font-family: var(--ns-font-2);
+    font-size: 100px;
+    font-weight: 500;
+    line-height: 104px;
+    letter-spacing: -3px;
+    color: var(--ns-clr-h-1);
+
+    // the orange + / % hangs off the digits' cap line
+    .suffix {
+        margin-top: 6px;
+        font-size: 64px;
+        line-height: 1;
+        letter-spacing: 0;
+        color: var(--ns-clr-pr-1);
+    }
+
+    @media #{$xxl} {
+        font-size: 88px;
+        line-height: 92px;
+
+        .suffix {
+            margin-top: 5px;
+            font-size: 56px;
+        }
+    }
+    @media #{$xl, $lg, $md} {
+        font-size: 80px;
+        line-height: 84px;
+
+        .suffix {
+            margin-top: 4px;
+            font-size: 52px;
+        }
+    }
+    @media #{$xs} {
+        margin-bottom: 10px;
+        font-size: 56px;
+        line-height: 60px;
+        letter-spacing: -1px;
+
+        .suffix {
+            margin-top: 3px;
+            font-size: 36px;
+        }
+    }
+}
+
+.ns-counter-1-text {
+    max-width: 260px;
+    margin: 0;
+    font-family: var(--ns-font-1);
+    font-size: 18px;
+    line-height: 28px;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 80%);
+
+    // figma wraps this one at 210
+    .is-3 & {
+        max-width: 215px;
+    }
+
+    @media #{$xl, $lg, $md} {
+        font-size: 16px;
+        line-height: 24px;
+    }
+    @media #{$xs} {
+        font-size: 13px;
+        line-height: 20px;
+    }
+}
+
+/*
+    counter-end
+*/

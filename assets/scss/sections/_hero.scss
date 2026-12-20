@@ -1,0 +1,579 @@
+@use '../abstracts/variables' as *;
+
+/*
+    hero-start
+*/
+
+// hero-1 — the 1920 design laid on a 1560 stage; --s scales every measure of the stage down to 1200, below that it stacks
+.ns-hero-1-area {
+    --s: 1;
+
+    position: relative;
+    z-index: 1;
+    background-color: var(--ns-clr-pr-1);
+    overflow: hidden;
+
+    @media #{$xxl} {
+        --s: .872;
+    }
+
+    @media #{$xl} {
+        --s: .744;
+    }
+}
+
+.ns-hero-1 {
+
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+    }
+
+    // the video ring behind the woman: a 900 circle on the design's center (x 979 / y 422), overlay blended, soft edge
+    &-glow {
+        position: absolute;
+        top: calc(-28px * var(--s));
+        left: calc(50% - 431px * var(--s));
+        z-index: -1;
+        width: calc(900px * var(--s));
+        aspect-ratio: 1;
+        overflow: hidden;
+        mix-blend-mode: overlay;
+        // the edge melts away instead of a hard circle
+        -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+        pointer-events: none;
+
+        @media #{$lg, $md, $xs} {
+            top: auto;
+            bottom: -130px;
+            left: 50%;
+            width: 640px;
+            transform: translateX(-50%);
+        }
+
+        @media #{$xs} {
+            bottom: -80px;
+            width: 440px;
+        }
+
+        // the 1252 x 1669 video, 5px right and 180px above the circle
+        &-video {
+            position: absolute;
+            top: -14.42%;
+            left: .4%;
+            width: 100.32%;
+            height: 133.73%;
+        }
+    }
+
+    // pagination (swiper): three 18px rings, the active one filled with a 40px line out to the right
+    &-dots {
+        position: absolute;
+        top: 441px;
+        left: 52px;
+        z-index: 6;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        @media #{$xxxl, $xxl, $xl} {
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+        }
+
+        // below 1200 a row above the ruler, no line
+        @media #{$lg, $md, $xs} {
+            top: auto;
+            bottom: 46px;
+            left: 50%;
+            flex-direction: row;
+            transform: translateX(-50%);
+        }
+    }
+
+    &-dot {
+        position: relative;
+        display: block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--ns-clr-white);
+        border-radius: 50%;
+        cursor: pointer;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: var(--ns-clr-white);
+            transform: scale(0);
+            transition: transform .6s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 19px;
+            width: 40px;
+            height: 2px;
+            border-radius: 4px;
+            background: var(--ns-clr-white);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+
+            @media #{$lg, $md, $xs} {
+                display: none;
+            }
+        }
+
+        &.is-active {
+            &::before {
+                transform: scale(1);
+            }
+
+            &::after {
+                transform: scaleX(1);
+            }
+        }
+    }
+
+    // swiper with the fade effect: every slide holds a whole stage
+    &-slider {
+        position: relative;
+        z-index: 1;
+
+        @media #{$lg, $md, $xs} {
+            .swiper-slide {
+                height: auto;
+            }
+        }
+    }
+
+    &-stage {
+        position: relative;
+        max-width: calc(1560px * var(--s));
+        height: calc(960px * var(--s));
+        margin: 0 auto;
+
+        @media #{$lg, $md, $xs} {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 100%;
+            height: auto;
+            height: 100%;
+            padding: 150px 15px 0;
+            text-align: center;
+        }
+
+        @media #{$xs} {
+            padding-top: 120px;
+        }
+    }
+
+    // "Digital" and "Agency": Big Shoulders extra bold 260/264, set apart around the woman
+    &-title {
+        font-family: var(--ns-font-2);
+        font-size: calc(260px * var(--s));
+        font-weight: 800;
+        line-height: 1.0154;
+        color: var(--ns-clr-white);
+
+        // each word is the mask its letters rise out of; the bottom pad keeps g / y whole
+        span {
+            position: absolute;
+            z-index: 1;
+            padding-bottom: .12em;
+            overflow: hidden;
+            perspective: 800px;
+        }
+
+        .is-1 {
+            top: calc(165px * var(--s));
+            left: 0;
+        }
+
+        .is-2 {
+            top: calc(300px * var(--s));
+            left: calc(885px * var(--s));
+        }
+
+        @media #{$lg, $md, $xs} {
+            order: 1;
+            font-size: 170px;
+            line-height: .9;
+
+            span {
+                position: static;
+                display: inline-block;
+            }
+        }
+
+        @media #{$md} {
+            font-size: 130px;
+        }
+
+        @media #{$xs} {
+            font-size: 64px;
+        }
+    }
+
+    // the "Ag" outline laid over the woman, exactly on the filled word behind her
+    &-outline {
+        position: absolute;
+        top: calc(300px * var(--s));
+        left: calc(885px * var(--s));
+        z-index: 3;
+        font-family: var(--ns-font-2);
+        font-size: calc(260px * var(--s));
+        font-weight: 800;
+        line-height: 1.0154;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--ns-clr-white);
+        padding-bottom: .12em;
+        overflow: hidden;
+        perspective: 800px;
+        pointer-events: none;
+
+        @media #{$lg, $md, $xs} {
+            display: none;
+        }
+    }
+
+    // a 900 x 880 box standing on the bottom, centered on the design's woman (x 810); every slide's photo fills its height
+    &-woman {
+        position: absolute;
+        bottom: 0;
+        left: calc(360px * var(--s));
+        z-index: 2;
+        width: calc(900px * var(--s));
+        aspect-ratio: 900 / 880;
+
+        // margin-top auto keeps her on the bottom when one slide is taller than the other
+        @media #{$lg, $md, $xs} {
+            order: 4;
+            position: relative;
+            left: auto;
+            width: 640px;
+            max-width: 100%;
+            margin-top: auto;
+            padding-top: 50px;
+        }
+
+        @media #{$xs} {
+            padding-top: 40px;
+        }
+    }
+
+    // the /01 - /04 list top right, right aligned
+    &-services {
+        position: absolute;
+        top: calc(150px * var(--s));
+        right: calc(80px * var(--s));
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+
+        li {
+            font-family: var(--ns-font-1);
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 28px;
+            color: var(--ns-clr-white);
+
+            span {
+                opacity: .7;
+            }
+        }
+
+        @media #{$lg, $md, $xs} {
+            display: none;
+        }
+    }
+
+    // the text and the button, 451 wide at x 180 / y 477
+    &-content {
+        position: absolute;
+        top: calc(477px * var(--s));
+        left: 0;
+        z-index: 4;
+        width: calc(451px * var(--s) + 20px);
+
+        @media #{$lg, $md, $xs} {
+            order: 2;
+            position: static;
+            width: 560px;
+            max-width: 100%;
+            margin-top: 30px;
+        }
+
+        .ns-pr-btn-1 {
+            margin-top: 32px;
+            --ns-btn-shadow: 8px 8px 20px rgb(0 0 0 / 40%);
+
+            @media #{$xs} {
+                margin-top: 26px;
+            }
+        }
+    }
+
+    &-text {
+        font-family: var(--ns-font-1);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 28px;
+        color: var(--ns-clr-white);
+
+        @media #{$xl} {
+            font-size: 18px;
+            line-height: 26px;
+        }
+
+        @media #{$xs} {
+            font-size: 17px;
+            line-height: 26px;
+        }
+    }
+
+    // the award: two 34 x 76 laurels round the yellow link and the three logos
+    &-award {
+        position: absolute;
+        bottom: calc(107px * var(--s));
+        left: 0;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+
+        @media #{$lg, $md, $xs} {
+            order: 3;
+            position: static;
+            margin-top: 40px;
+        }
+
+        &-laurel {
+            flex: none;
+            width: 34px;
+            height: 76px;
+
+            &.is-right {
+                transform: scaleX(-1);
+            }
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            width: 204px;
+            padding-bottom: 17px;
+        }
+
+        &-link {
+            font-family: var(--ns-font-1);
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 22px;
+            color: var(--ns-clr-sd-1);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: var(--ns-cube-1);
+
+            &:hover {
+                color: var(--ns-clr-white);
+            }
+        }
+
+        &-logos {
+            width: 204px;
+            height: 23px;
+        }
+    }
+
+    // the glass card: 406 x 308, a "start a project" box and a "liked by" bar
+    &-card {
+        position: absolute;
+        right: calc(4px * var(--s));
+        bottom: calc(40px * var(--s));
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 406px;
+        padding: 10px;
+        border-radius: 24px;
+        background-color: rgb(255 255 255 / 9%);
+        backdrop-filter: blur(10px);
+        text-align: left;
+        transform: scale(var(--s));
+        transform-origin: right bottom;
+
+        // 1px ring, bright on the top left and bottom right corners, gone in between (figma stroke gradient)
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(127deg, rgb(255 255 255 / 90%) 0%, rgb(255 255 255 / 0%) 32%, rgb(255 255 255 / 0%) 68%, rgb(255 255 255 / 90%) 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+            pointer-events: none;
+        }
+
+        @media #{$lg} {
+            right: 20px;
+            transform: scale(.8);
+        }
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+
+        &-top {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 20px;
+            background: var(--ns-clr-white);
+        }
+
+        &-info {
+            flex: 1;
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--ns-clr-pr-1);
+        }
+
+        &-title {
+            font-family: var(--ns-font-2);
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 32px;
+            text-transform: capitalize;
+            color: var(--ns-clr-white);
+        }
+
+        &-text {
+            margin-top: 10px;
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+            color: var(--ns-clr-white);
+        }
+
+        // "Book Call": a 38px white key with the orange text
+        &-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 38px;
+            margin-top: 27px;
+            border: 2px solid #E6E6E6;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #FEFEFE 0%, #F4F4F4 100%);
+            box-shadow: 0 1px 3.6px rgb(0 0 0 / 12%), 0 2.7px 2.9px rgb(0 0 0 / 25%);
+            font-family: var(--ns-font-2);
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 28px;
+            color: var(--ns-clr-pr-1);
+            transition: var(--ns-cube-1);
+
+            &:hover {
+                color: var(--ns-clr-pr-1);
+                transform: translateY(-2px);
+            }
+        }
+
+        // 130 x 200
+        &-img {
+            flex: none;
+            width: 130px;
+            height: 200px;
+            border-radius: 16px;
+        }
+
+        &-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            height: 76px;
+            padding: 0 8px 0 28px;
+            border-radius: 15px;
+            background: var(--ns-clr-white);
+        }
+
+        &-liked {
+            max-width: 130px;
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+            text-transform: uppercase;
+            color: var(--ns-clr-black);
+        }
+
+        // four 44px faces, 12px overlap
+        &-faces {
+            display: flex;
+            flex: none;
+        }
+
+        &-face {
+            flex: none;
+            width: 44px;
+            height: 44px;
+            border: 1.5px solid var(--ns-clr-white);
+            border-radius: 50%;
+            background: #E83131;
+
+            & + & {
+                margin-left: -12px;
+            }
+        }
+    }
+
+    // the ruler along the bottom (line-mg.png, 2068 x 22) running as a marquee; 12px after each copy keeps the 13px tick step
+    &-ticks {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 5;
+        height: 22px;
+        overflow: hidden;
+        pointer-events: none;
+
+        // the copies sit in a row inside the plugin's .js-marquee boxes
+        &-track,
+        .js-marquee-wrapper,
+        .js-marquee {
+            display: flex;
+            flex: none;
+        }
+
+        &-item {
+            flex: none;
+            width: 2068px;
+            height: 22px;
+            margin-right: 12px;
+        }
+    }
+}
+
+/*
+    hero-end
+*/

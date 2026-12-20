@@ -1,0 +1,121 @@
+$flaticon_nexstudio-font: "flaticon_nexstudio";
+
+@font-face {
+    font-family: $flaticon_nexstudio-font;
+    src: url("./flaticon_nexstudio.woff2?330b31e2cb488c5a5b389ebc05386161") format("woff2"),
+url("./flaticon_nexstudio.woff?330b31e2cb488c5a5b389ebc05386161") format("woff"),
+url("./flaticon_nexstudio.eot?330b31e2cb488c5a5b389ebc05386161#iefix") format("embedded-opentype"),
+url("./flaticon_nexstudio.ttf?330b31e2cb488c5a5b389ebc05386161") format("truetype"),
+url("./flaticon_nexstudio.svg?330b31e2cb488c5a5b389ebc05386161#flaticon_nexstudio") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon_nexstudio !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+$flaticon_nexstudio-map: (
+    "dots": "\f101",
+    "facebook": "\f102",
+    "instagram": "\f103",
+    "linkedin": "\f104",
+    "open-menu": "\f105",
+    "up-right-arrow": "\f106",
+    "up-right-arrow-1": "\f107",
+    "turn-down": "\f108",
+    "right": "\f109",
+    "up-right-arrow-2": "\f10a",
+    "turn-right": "\f10b",
+    "add": "\f10c",
+    "dot-arrow": "\f10d",
+    "quote": "\f10e",
+    "star": "\f10f",
+    "user": "\f110",
+    "mail": "\f111",
+    "ringing": "\f112",
+    "bubble-chat": "\f113",
+    "menu-1": "\f114",
+    "menu-2": "\f115",
+    "shape": "\f116",
+    "fan": "\f117",
+    "text": "\f118",
+);
+
+.flaticon-dots:before {
+    content: map-get($flaticon_nexstudio-map, "dots");
+}
+.flaticon-facebook:before {
+    content: map-get($flaticon_nexstudio-map, "facebook");
+}
+.flaticon-instagram:before {
+    content: map-get($flaticon_nexstudio-map, "instagram");
+}
+.flaticon-linkedin:before {
+    content: map-get($flaticon_nexstudio-map, "linkedin");
+}
+.flaticon-open-menu:before {
+    content: map-get($flaticon_nexstudio-map, "open-menu");
+}
+.flaticon-up-right-arrow:before {
+    content: map-get($flaticon_nexstudio-map, "up-right-arrow");
+}
+.flaticon-up-right-arrow-1:before {
+    content: map-get($flaticon_nexstudio-map, "up-right-arrow-1");
+}
+.flaticon-turn-down:before {
+    content: map-get($flaticon_nexstudio-map, "turn-down");
+}
+.flaticon-right:before {
+    content: map-get($flaticon_nexstudio-map, "right");
+}
+.flaticon-up-right-arrow-2:before {
+    content: map-get($flaticon_nexstudio-map, "up-right-arrow-2");
+}
+.flaticon-turn-right:before {
+    content: map-get($flaticon_nexstudio-map, "turn-right");
+}
+.flaticon-add:before {
+    content: map-get($flaticon_nexstudio-map, "add");
+}
+.flaticon-dot-arrow:before {
+    content: map-get($flaticon_nexstudio-map, "dot-arrow");
+}
+.flaticon-quote:before {
+    content: map-get($flaticon_nexstudio-map, "quote");
+}
+.flaticon-star:before {
+    content: map-get($flaticon_nexstudio-map, "star");
+}
+.flaticon-user:before {
+    content: map-get($flaticon_nexstudio-map, "user");
+}
+.flaticon-mail:before {
+    content: map-get($flaticon_nexstudio-map, "mail");
+}
+.flaticon-ringing:before {
+    content: map-get($flaticon_nexstudio-map, "ringing");
+}
+.flaticon-bubble-chat:before {
+    content: map-get($flaticon_nexstudio-map, "bubble-chat");
+}
+.flaticon-menu-1:before {
+    content: map-get($flaticon_nexstudio-map, "menu-1");
+}
+.flaticon-menu-2:before {
+    content: map-get($flaticon_nexstudio-map, "menu-2");
+}
+.flaticon-shape:before {
+    content: map-get($flaticon_nexstudio-map, "shape");
+}
+.flaticon-fan:before {
+    content: map-get($flaticon_nexstudio-map, "fan");
+}
+.flaticon-text:before {
+    content: map-get($flaticon_nexstudio-map, "text");
+}

@@ -1,0 +1,21 @@
+@use '../abstracts/variables' as *;
+
+/*
+    home-page-css-start
+*/
+
+// home 1 + 3 are dark pages
+.ns-home-1,
+.ns-home-3 {
+    background-color: var(--ns-clr-bg-1);
+}
+
+// home 2 is light: Funnel Display titles, dark text
+.ns-home-2 {
+    background-color: var(--ns-clr-white);
+    color: var(--ns-clr-p-2);
+}
+
+/*
+    home-page-css-end
+*/
