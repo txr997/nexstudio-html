@@ -395,6 +395,173 @@ function nsPricing1Switch() {
 nsPricing1Switch();
 
 
+// process-1 — deluix "work-section": the 4 diamonds wait at 20% scale, 400px out from their places (top above, bottom below,
+// sides left / right) and fly together into the grid, scrubbed; like deluix the stage is css-sticky inside a taller wrap (no pin).
+// off below 1200
+function nsProcess1Cards() {
+	var wrap = document.querySelector(".ns-process-1-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+	var sticky = wrap.querySelector(".ns-process-1-sticky");
+
+	gsap.matchMedia().add("(min-width: 1200px)", function () {
+		var q = function (n) { return wrap.querySelector(".ns-process-1-card.is-" + n); };
+		var stickTop = function () { return parseFloat(getComputedStyle(sticky).top) || 0; };
+
+		// the extra screen of scroll the stage sticks through
+		wrap.classList.add("is-scroll");
+
+		// from the stage coming into view to the end of its sticky hold
+		var tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: wrap,
+				start: "top 75%",
+				end: function () { return "bottom " + (stickTop() + sticky.offsetHeight) + "px"; },
+				scrub: .8
+			}
+		});
+
+		// fromTo with fixed end values; a fresh end object per card, since gsap stores each tween's start inside it
+		var home = function () { return { x: 0, y: 0, scale: 1, ease: "none" }; };
+		tl.fromTo(q(1), { x: 0, y: -400, scale: .2 }, home(), 0)
+			.fromTo(q(4), { x: 0, y: 400, scale: .2 }, home(), 0)
+			.fromTo(q(2), { x: -400, y: 0, scale: .2 }, home(), 0)
+			.fromTo(q(3), { x: 400, y: 0, scale: .2 }, home(), 0);
+
+		// the wrap just grew a screen taller: re-measure every trigger below it
+		ScrollTrigger.refresh();
+
+		return function () {
+			wrap.classList.remove("is-scroll");
+			gsap.set(wrap.querySelectorAll(".ns-process-1-card"), { clearProps: "transform" });
+		};
+	});
+}
+
+nsProcess1Cards();
+
+
+// gallery-1 — 1) on scroll-in the tiles open upward from the centre out, their photos settling from a zoom;
+// 2) ≥1200, pinned + scrubbed: the middle photo grows to the full stage, then shrinks to the right as the form card slides in
+function nsGallery1() {
+	var area = document.querySelector(".ns-gallery-1-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var pin = area.querySelector(".ns-gallery-1-pin");
+	var stage = area.querySelector(".ns-gallery-1-stage");
+	var hero = area.querySelector(".ns-gallery-1-hero");
+	var contact = area.querySelector(".ns-gallery-1-contact");
+	var tiles = area.querySelectorAll(".ns-gallery-1-item");
+	var boxes = area.querySelectorAll(".ns-gallery-1-item, .ns-gallery-1-hero");
+	var photos = area.querySelectorAll(".ns-gallery-1-item-img, .ns-gallery-1-hero-img");
+
+	// 1) intro: clip + zoom, so it never touches the box / opacity the pin timeline drives
+	gsap.set(boxes, { clipPath: "inset(100% 0% 0% 0%)" });
+	gsap.set(photos, { scale: 1.3 });
+	gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 80%", once: true } })
+		.to(boxes, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "ease1", stagger: { each: .08, from: "center" } }, 0)
+		.to(photos, { scale: 1, duration: 1.6, ease: "ease1", stagger: { each: .08, from: "center" }, clearProps: "transform" }, 0);
+
+	// 2) the grow + split, desktop only
+	gsap.matchMedia().add("(min-width: 1200px)", function () {
+		area.classList.add("is-anim");
+
+		// where the photo stops: right of the card plus the 12px seams
+		var split = function () { return (contact.offsetLeft + contact.offsetWidth + 12) / stage.offsetWidth * 100; };
+
+		var tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: pin,
+				start: "top top",
+				end: function () { return "+=" + window.innerHeight * 2.6; },
+				pin: true,
+				scrub: 1,
+				invalidateOnRefresh: true,
+				refreshPriority: 1
+			}
+		});
+
+		// every step is a fromTo with its own objects, so a refresh can't re-record a mid-scroll state as a start
+		tl.fromTo(hero, { left: "33.333%", top: "33.544%", width: "33.4375%", height: "33.228%" },
+			{ left: "0%", top: "0%", width: "100%", height: "100%", duration: 1, ease: "power2.inOut" }, 0);
+		// side tiles are pushed out at the hero's pace: left/right columns sideways, middle ones up/down
+		var push = { "is-1": [-104, 0], "is-2": [-104, 0], "is-6": [104, 0], "is-7": [104, 0], "is-3": [0, -104], "is-5": [0, 104] };
+		tiles.forEach(function (tile) {
+			var d = push[Object.keys(push).filter(function (k) { return tile.classList.contains(k); })[0]] || [0, 0];
+			tl.fromTo(tile, { xPercent: 0, yPercent: 0 }, { xPercent: d[0], yPercent: d[1], duration: 1, ease: "power2.inOut" }, 0);
+		});
+		tl
+			.fromTo(hero, { left: "0%", width: "100%" },
+				{ left: function () { return split() + "%"; }, width: function () { return (100 - split()) + "%"; }, duration: 1, ease: "power2.inOut", immediateRender: false }, 1.6)
+			.fromTo(contact, { xPercent: -110 }, { xPercent: 0, duration: 1, ease: "power2.inOut" }, 1.6);
+
+		ScrollTrigger.sort();
+		ScrollTrigger.refresh();
+
+		return function () {
+			area.classList.remove("is-anim");
+			gsap.set([hero, contact].concat(Array.prototype.slice.call(tiles)), { clearProps: "left,top,width,height,opacity,transform" });
+		};
+	});
+}
+
+nsGallery1();
+
+
+// testimonial-1 — ≥1200, scrubbed while the card stage sticks mid-screen: each card rises in tilted and blurred onto the stack
+function nsTestimonial1() {
+	var wrap = document.querySelector(".ns-testimonial-1-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+	var stage = wrap.querySelector(".ns-testimonial-1-cards");
+	var cards = wrap.querySelectorAll(".ns-testimonial-1-card");
+	if (cards.length < 2) return;
+	var stickTop = function () { return parseFloat(getComputedStyle(stage).top) || 0; };
+
+	gsap.matchMedia().add("(min-width: 1200px)", function () {
+		// a screen of scroll per extra card; the stage sticks through it
+		wrap.classList.add("is-scroll");
+
+		var tl = gsap.timeline({
+			scrollTrigger: {
+				trigger: wrap,
+				start: function () { return "top " + stickTop() + "px"; },
+				end: function () { return "bottom " + (stickTop() + stage.offsetHeight) + "px"; },
+				scrub: .8,
+				invalidateOnRefresh: true
+			}
+		});
+
+		// fully opaque, each card rises from just under the screen's bottom edge onto the cards already there
+		var below = function () { return window.innerHeight - stickTop(); };
+		for (var i = 1; i < cards.length; i++) {
+			tl.fromTo(cards[i], { rotateX: -30, rotateY: 10, rotateZ: -2, y: below, filter: "blur(10px)" },
+				{ rotateX: 0, rotateY: 0, rotateZ: 0, y: 0, filter: "blur(0px)", duration: 1, ease: "none" }, i - 1);
+		}
+
+		// the wrap just grew three screens taller: re-measure every trigger below it
+		ScrollTrigger.refresh();
+
+		return function () {
+			wrap.classList.remove("is-scroll");
+			gsap.set(cards, { clearProps: "transform,filter" });
+		};
+	});
+}
+
+nsTestimonial1();
+
+// footer-1 brand — the letters rise one by one on scroll
+function nsFooter1Brand() {
+	var el = document.querySelector(".ns-footer-1-brand");
+	if (!el || prefersReducedMotion()) return;
+	var chars = new SplitText(el.querySelector(".ns-footer-1-brand-word"), { type: "chars" }).chars;
+	gsap.fromTo(chars, { yPercent: 110, opacity: 0 }, {
+		yPercent: 0, opacity: 1, duration: 1.2, stagger: .06, ease: "ease1",
+		scrollTrigger: { trigger: el, start: "top 85%", once: true }
+	});
+}
+nsFooter1Brand();
+
+
 /*
 	page lifecycle
 */

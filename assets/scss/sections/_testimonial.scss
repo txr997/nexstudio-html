@@ -1,0 +1,308 @@
+@use '../abstracts/variables' as *;
+
+/*
+    testimonial-start
+*/
+
+// testimonial-1 — fixed photo bg with top/bottom fades, split head, glass cards; ≥1200 the cards stack in on a sticky stage
+.ns-testimonial-1-area {
+    --ns-testimonial-text-w: 409px;
+    position: relative;
+    z-index: 1;
+    padding: 132px 0 258px;
+    background-color: var(--ns-clr-bg-1);
+    // clip, not hidden, so the sticky cards inside still stick
+    overflow: clip;
+
+    @media #{$xxl} {
+        --ns-testimonial-text-w: 380px;
+        padding: 120px 0 220px;
+    }
+    @media #{$xl} {
+        --ns-testimonial-text-w: 340px;
+        padding: 110px 0 200px;
+    }
+    @media #{$lg} {
+        padding: 100px 0 140px;
+    }
+    @media #{$md} {
+        padding: 90px 0 120px;
+    }
+    @media #{$xs} {
+        padding: 70px 0 100px;
+    }
+}
+
+// photo pinned to the viewport (fixed attachment) while the section scrolls over it; touch browsers scroll it
+.ns-testimonial-1-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    @media (hover: none) {
+        background-attachment: scroll;
+    }
+
+    // 460px black fades on the section's top and bottom edges
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 460px;
+        max-height: 34%;
+    }
+    &::before {
+        top: 0;
+        background: linear-gradient(to bottom, #000, transparent);
+    }
+    &::after {
+        bottom: 0;
+        background: linear-gradient(to top, #000, transparent);
+    }
+}
+
+// 2068x22 ruler strip, centred on the bottom edge
+.ns-testimonial-1-line {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 2068px;
+    height: 22px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.ns-testimonial-1-head {
+    position: relative;
+    max-width: 1285px;
+    margin: 0 auto;
+
+    @media #{$lg, $md, $xs} {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        max-width: 760px;
+        text-align: center;
+    }
+}
+
+// 100/104; line 2 ends where the side text (+57 gap) begins
+.ns-testimonial-1-title {
+    font-size: 100px;
+    line-height: 104px;
+    // line 1 fills figma's 1285 exactly; a pixel of font rounding would wrap it
+    white-space: nowrap;
+
+    .has-fade {
+        color: rgb(255 255 255 / 30%);
+    }
+
+    .line-2 {
+        display: block;
+        padding-right: calc(var(--ns-testimonial-text-w) + 57px);
+        text-align: right;
+    }
+
+    @media #{$xxl} {
+        font-size: 88px;
+        line-height: 92px;
+    }
+    @media #{$xl} {
+        font-size: 76px;
+        line-height: 80px;
+    }
+    @media #{$lg} {
+        font-size: 64px;
+        line-height: 68px;
+    }
+    @media #{$md} {
+        font-size: 54px;
+        line-height: 58px;
+    }
+    @media #{$xs} {
+        font-size: 40px;
+        line-height: 44px;
+    }
+    @media #{$lg, $md, $xs} {
+        white-space: normal;
+
+        .line-2 {
+            display: inline;
+            padding-right: 0;
+        }
+    }
+}
+
+.ns-testimonial-1-text {
+    position: absolute;
+    right: 0;
+    bottom: 6px;
+    width: var(--ns-testimonial-text-w);
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--ns-clr-p-1);
+
+    @media #{$xl} {
+        bottom: 0;
+        font-size: 16px;
+        line-height: 26px;
+    }
+    @media #{$lg, $md, $xs} {
+        position: static;
+        width: auto;
+        max-width: 560px;
+    }
+}
+
+// head bottom to card top is 179 in figma; js adds is-scroll (a screen of scroll per extra card)
+.ns-testimonial-1-wrap {
+    margin-top: 179px;
+
+    @media #{$xxl} {
+        margin-top: 140px;
+    }
+    @media #{$xl} {
+        margin-top: 110px;
+    }
+    @media #{$lg} {
+        margin-top: 70px;
+    }
+    @media #{$md} {
+        margin-top: 60px;
+    }
+    @media #{$xs} {
+        margin-top: 50px;
+    }
+
+    &.is-scroll {
+        height: calc(580px + 100vh * 3);
+    }
+}
+
+// grid by default; with is-scroll the cards share one cell and the stage sticks mid-screen
+.ns-testimonial-1-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 505px));
+    justify-content: center;
+    gap: 24px;
+
+    @media #{$md} {
+        gap: 20px;
+    }
+    @media #{$xs} {
+        grid-template-columns: minmax(0, 505px);
+    }
+
+    .is-scroll & {
+        position: sticky;
+        top: calc(50vh - 290px);
+        grid-template-columns: 505px;
+        perspective: 1200px;
+    }
+}
+
+// 505x580 frosted card, 56 padding: stars + quote on top, photo + name pinned to the bottom
+.ns-testimonial-1-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 580px;
+    padding: 56px;
+    border-radius: 20px;
+    background-color: rgb(75 75 75 / 50%);
+    backdrop-filter: blur(48px);
+    -webkit-backdrop-filter: blur(48px);
+
+    @media #{$lg, $md} {
+        min-height: 0;
+        padding: 44px;
+    }
+    @media #{$xs} {
+        min-height: 0;
+        padding: 32px 24px;
+    }
+
+    .is-scroll & {
+        grid-area: 1 / 1;
+    }
+}
+
+// 20px boxes, 4 apart
+.ns-testimonial-1-rating {
+    display: flex;
+    gap: 4px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ns-clr-sd-1);
+
+    i {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+.ns-testimonial-1-comment {
+    margin-top: 20px;
+    font-family: var(--ns-font-2);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 36px;
+    color: var(--ns-clr-white);
+
+    @media #{$md, $xs} {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}
+
+.ns-testimonial-1-author {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 48px;
+
+    @media #{$xs} {
+        padding-top: 36px;
+    }
+
+    // 84 round photo, greyed (figma's luminosity blend)
+    &-img {
+        width: 84px;
+        height: 84px;
+        margin-bottom: 12px;
+        border-radius: 50%;
+        filter: grayscale(1);
+    }
+
+    &-name {
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 36px;
+        color: var(--ns-clr-white);
+    }
+
+    &-role {
+        margin-top: 4px;
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(255 255 255 / 68%);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 24px;
+        }
+    }
+}
+
+/*
+    testimonial-end
+*/

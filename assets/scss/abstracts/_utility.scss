@@ -235,6 +235,11 @@
     perspective: 800px;
 }
 
+// each letter is its own box, so an inherited capitalize would upper-case every one
+.wa_char_rise_char {
+    text-transform: none;
+}
+
 // wa_blinds_text (main-common.js): the title seen through window blinds, slats of 9px,
 // --wa-blinds-open is how far a slat is open (0 to 9px), the class is taken away when they are open
 .wa_blinds_text_parked {

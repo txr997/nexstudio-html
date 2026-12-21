@@ -1,0 +1,320 @@
+@use '../abstracts/variables' as *;
+
+/*
+    process-start
+*/
+
+// process-1 — centred head with a photo pill, then 4 diamonds (320 squares at 45°) on figma's 938 grid
+.ns-process-1-area {
+    --ns-process-scale: 1;
+    position: relative;
+    padding: 132px 0;
+    background-color: var(--ns-clr-bg-1);
+    // clip, not hidden, so the sticky stage inside still sticks
+    overflow: clip;
+
+    @media #{$xxl} {
+        padding: 120px 0;
+    }
+    @media #{$xl} {
+        padding: 110px 0;
+    }
+    @media #{$lg} {
+        padding: 100px 0;
+    }
+    @media #{$md} {
+        --ns-process-scale: .76;
+        padding: 90px 0;
+    }
+    @media #{$xs} {
+        padding: 70px 0;
+    }
+}
+
+.ns-process-1-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 858px;
+    margin: 0 auto 60px;
+    text-align: center;
+
+    @media #{$md} {
+        margin-bottom: 50px;
+    }
+    @media #{$xs} {
+        margin-bottom: 40px;
+
+        .ns-sec-title-1 {
+            font-size: 40px;
+            line-height: 44px;
+        }
+    }
+}
+
+.ns-process-1-title {
+    margin: 0;
+
+    // 117x72 r74 pill between "Our Proven" and "Digital Agency"
+    &-img {
+        display: inline-flex;
+        vertical-align: top;
+        width: 1.54em;
+        height: .95em;
+        margin: .03em .04em 0;
+        border-radius: 74px;
+    }
+}
+
+// the 938 stage is scaled as one piece on tablets; the wrap reserves the scaled height.
+// with main.js running (is-scroll) the wrap grows by a screen so the sticky stage holds while the cards fly in
+.ns-process-1-wrap {
+    position: relative;
+    height: calc(938px * var(--ns-process-scale));
+
+    &.is-scroll {
+        height: calc(938px * var(--ns-process-scale) + 100vh);
+    }
+
+    @media #{$xs} {
+        height: auto;
+    }
+}
+
+.ns-process-1-sticky {
+    position: sticky;
+    top: max(0px, calc(50vh - 469px * var(--ns-process-scale)));
+    height: calc(938px * var(--ns-process-scale));
+
+    @media #{$xs} {
+        position: static;
+        height: auto;
+    }
+}
+
+.ns-process-1-stage {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 938px;
+    height: 938px;
+    // centred by margin (not translate) so the tablet scale is the only transform on it
+    margin-left: -469px;
+    transform: scale(var(--ns-process-scale));
+    transform-origin: top center;
+
+    @media #{$xs} {
+        position: static;
+        display: grid;
+        gap: 16px;
+        width: auto;
+        height: auto;
+        margin: 0;
+        transform: none;
+    }
+}
+
+// card = figma's 453 bounding box; only the diamond hit area takes the pointer, so the boxes can overlap
+.ns-process-1-card {
+    position: absolute;
+    width: 453px;
+    height: 453px;
+    perspective: 1400px;
+    pointer-events: none;
+
+    &.is-1 { top: 0; left: 243px; }
+    &.is-2 { top: 242px; left: 0; }
+    &.is-3 { top: 242px; left: 485px; }
+    &.is-4 { top: 485px; left: 243px; }
+
+    // a still, invisible diamond that holds the hover while the faces turn edge-on mid-flip
+    &-hit {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        width: 320px;
+        height: 320px;
+        margin: -160px 0 0 -160px;
+        border-radius: 20px;
+        transform: rotate(45deg);
+        pointer-events: auto;
+    }
+
+    &-flip {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transition: transform 1s cubic-bezier(.16, 1, .3, 1);
+    }
+
+    // both faces are the 320 square at 45°; the back is turned 180° on y and waits behind
+    &-face {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 320px;
+        height: 320px;
+        margin: -160px 0 0 -160px;
+        border-radius: 20px;
+        background-color: var(--ns-clr-bg-2);
+        overflow: hidden;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transform: rotate(45deg);
+
+        &.is-back {
+            transform: rotateY(180deg) rotate(45deg);
+        }
+    }
+
+    &:hover &-flip {
+        transform: rotateY(180deg);
+    }
+
+    // turned back upright so the photo, copy and number sit square, clipped by the diamond
+    &-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 453px;
+        height: 453px;
+        margin: -226.5px 0 0 -226.5px;
+        transform: rotate(-45deg);
+    }
+
+    // photo faded into the #111 face, which also keeps the white copy readable
+    &-img {
+        position: absolute;
+        inset: 0;
+        opacity: .4;
+    }
+
+    // front: icon + title at y148 · back: icon at y124 with the copy 28 below it
+    &-content {
+        position: absolute;
+        top: 148px;
+        left: 50%;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        width: 280px;
+        text-align: center;
+        transform: translateX(-50%);
+    }
+
+    &-face.is-back &-content {
+        top: 124px;
+    }
+
+    // 92 circle: #111 lit by two soft white blobs; the back's is black lit orange (bottom-right) and gold (top-left)
+    &-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+        background:
+            radial-gradient(circle at 66% 102%, rgb(255 255 255 / 28%), transparent 48%),
+            radial-gradient(circle at 28% -12%, rgb(255 255 255 / 16%), transparent 48%),
+            var(--ns-clr-bg-2);
+        color: var(--ns-clr-white);
+
+        &.is-lit {
+            background:
+                radial-gradient(circle at 66% 102%, #FD3F00, transparent 58%),
+                radial-gradient(circle at 28% -12%, #FFDD5E, transparent 58%),
+                var(--ns-clr-black);
+            color: #FFDD5E;
+        }
+
+        svg {
+            width: 40px;
+            height: 40px;
+        }
+    }
+
+    &-title {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 36px;
+    }
+
+    &-text {
+        margin: 0;
+        font-family: var(--ns-font-1);
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+        color: var(--ns-clr-white);
+    }
+
+    // big step number at y340, white 12%, cut by the diamond's bottom point
+    &-num {
+        position: absolute;
+        top: 340px;
+        left: 0;
+        right: 0;
+        font-family: var(--ns-font-2);
+        font-size: 150px;
+        font-weight: 600;
+        line-height: 156px;
+        text-align: center;
+        color: rgb(255 255 255 / 12%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &-flip {
+            transition: none;
+        }
+    }
+
+    // phones: plain upright squares in a column, still flipping
+    @media #{$xs} {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 1;
+        margin: 0 auto;
+
+        &-hit,
+        &-face,
+        &-inner {
+            inset: 0;
+            width: auto;
+            height: auto;
+            margin: 0;
+            transform: none;
+        }
+
+        &-face.is-back {
+            transform: rotateY(180deg);
+        }
+
+        &-content {
+            top: 22%;
+            width: 260px;
+        }
+
+        &-face.is-back &-content {
+            top: 16%;
+        }
+
+        &-num {
+            top: auto;
+            bottom: -50px;
+        }
+    }
+}
+
+/*
+    process-end
+*/

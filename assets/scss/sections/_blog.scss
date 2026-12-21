@@ -1,0 +1,350 @@
+@use '../abstracts/variables' as *;
+
+/*
+    blog-start
+*/
+
+// blog-1 — head with side text + button on the title's last line, then a big post card beside three short ones
+.ns-blog-1-area {
+    // text starts 295 in at 76px title size (3.88em), scaled per breakpoint
+    --ns-blog-text-left: 295px;
+    --ns-blog-text-w: 656px;
+    padding: 132px 0;
+    background-color: var(--ns-clr-bg-1);
+
+    @media #{$xxl} {
+        --ns-blog-text-left: 264px;
+        padding: 120px 0;
+    }
+    @media #{$xl} {
+        --ns-blog-text-left: 233px;
+        --ns-blog-text-w: 520px;
+        padding: 110px 0;
+    }
+    @media #{$lg} {
+        padding: 100px 0;
+    }
+    @media #{$md} {
+        padding: 90px 0;
+    }
+    @media #{$xs} {
+        padding: 70px 0;
+    }
+}
+
+// text and button sit on the title's last line ("Innovation"), 5px off its bottom
+.ns-blog-1-head {
+    position: relative;
+
+    &-main {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        max-width: 858px;
+    }
+
+    @media #{$lg, $md, $xs} {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+// 858 at 76px: in em the title keeps figma's three lines (last one "Innovation") at every desktop size
+.ns-blog-1-title {
+    max-width: 11.3em;
+
+    @media #{$lg, $md, $xs} {
+        max-width: none;
+    }
+    @media #{$xs} {
+        font-size: 40px;
+        line-height: 44px;
+    }
+}
+
+.ns-blog-1-text {
+    position: absolute;
+    left: var(--ns-blog-text-left);
+    bottom: 12px;
+    width: var(--ns-blog-text-w);
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--ns-clr-p-1);
+
+    @media #{$xl} {
+        font-size: 16px;
+        line-height: 26px;
+    }
+    @media #{$lg, $md, $xs} {
+        position: static;
+        width: auto;
+        max-width: 656px;
+        margin-top: 20px;
+    }
+    @media #{$xs} {
+        font-size: 16px;
+        line-height: 26px;
+    }
+}
+
+.ns-blog-1-btn {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    @media #{$lg, $md, $xs} {
+        position: static;
+        margin-top: 30px;
+    }
+}
+
+// 694 + 12 + 694; the side column's three 186 cards (8 apart) match the big card's 574
+.ns-blog-1-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 60px;
+
+    @media #{$md, $xs} {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 50px;
+    }
+    @media #{$xs} {
+        margin-top: 40px;
+    }
+}
+
+.ns-blog-1-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ns-blog-1-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    background-color: var(--ns-clr-bg-2);
+    overflow: hidden;
+
+    // the photo zooms on its inner box, clipped by the rounded wrapper
+    &-img {
+        border-radius: 14px;
+
+        &-inner {
+            height: 100%;
+            transition: transform .8s cubic-bezier(.16, 1, .3, 1);
+        }
+    }
+
+    &-body {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+
+    &-title {
+        font-family: var(--ns-font-2);
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 32px;
+        color: var(--ns-clr-white);
+
+        a {
+            background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+            transition: background-size .4s ease;
+
+            &:hover {
+                background-size: 100% 1px;
+            }
+        }
+
+        @media #{$xs} {
+            font-size: 24px;
+            line-height: 28px;
+        }
+    }
+
+    &-text {
+        margin-top: 12px;
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--ns-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // big: 294 photo on top, 24 / 36 / 36 body
+    &.is-big {
+        .ns-blog-1-card-img {
+            height: 294px;
+
+            @media #{$xs} {
+                height: 220px;
+            }
+        }
+
+        .ns-blog-1-card-body {
+            padding: 24px 36px 36px;
+
+            @media #{$xs} {
+                padding: 20px 20px 24px;
+            }
+        }
+
+        .ns-blog-1-card-title {
+            margin-top: 20px;
+        }
+
+        &:hover .ns-blog-1-card-img-inner {
+            transform: scale(1.06);
+        }
+    }
+
+    // side: 186 tall, 21 / 24 padding; the photo (68%) shows on hover behind a #111 fade over its left 477
+    &.is-side {
+        flex: 1;
+        min-height: 186px;
+
+        .ns-blog-1-card-img {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity .5s ease;
+
+            &-inner {
+                opacity: .68;
+                transform: scale(1.08);
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: 68.75%;
+                background: linear-gradient(90deg, var(--ns-clr-bg-2) 0%, rgb(17 17 17 / 80%) 50%, rgb(17 17 17 / 0%) 100%);
+            }
+        }
+
+        .ns-blog-1-card-body {
+            justify-content: space-between;
+            padding: 21px 24px;
+
+            @media #{$xs} {
+                padding: 20px;
+            }
+        }
+
+        .ns-blog-1-card-title {
+            margin-top: 12px;
+        }
+
+        &:hover .ns-blog-1-card-img {
+            opacity: 1;
+
+            .ns-blog-1-card-img-inner {
+                transform: scale(1);
+            }
+        }
+    }
+}
+
+// tag pill (32 tall, yellow at 80%) + date
+.ns-blog-1-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.ns-blog-1-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 50px;
+    background-color: rgb(255 255 255 / 8%);
+    color: rgb(255 221 94 / 80%);
+}
+
+.ns-blog-1-date {
+    color: rgb(255 255 255 / 60%);
+}
+
+.ns-blog-1-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+
+    .is-big & {
+        margin-top: auto;
+        padding-top: 20px;
+    }
+}
+
+.ns-blog-1-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    &-img {
+        flex-shrink: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+    }
+
+    &-name {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 20px;
+        color: rgb(255 255 255 / 88%);
+    }
+}
+
+// 48 round, #242424; orange and turned upright on hover
+.ns-blog-1-arrow {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #242424;
+    font-size: 16px;
+    color: var(--ns-clr-white);
+    transition: background-color .3s ease;
+
+    i {
+        display: inline-flex;
+        transition: transform .3s ease;
+    }
+
+    &:hover {
+        background-color: var(--ns-clr-pr-1);
+        color: var(--ns-clr-white);
+
+        i {
+            transform: rotate(45deg);
+        }
+    }
+}
+
+/*
+    blog-end
+*/

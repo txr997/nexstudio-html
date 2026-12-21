@@ -1,0 +1,431 @@
+@use '../abstracts/variables' as *;
+
+/*
+    footer-start
+*/
+
+// footer-1 — cta row, a full-width rule, links / contact / services, then the brand banner
+.ns-footer-1-area {
+    position: relative;
+    z-index: 1;
+    padding: 132px 0 40px;
+    background-color: var(--ns-clr-bg-1);
+    overflow: hidden;
+
+    // 3px top rule, white in the middle fading out to the sides
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: radial-gradient(50% 50% at 50% 50%, rgb(255 255 255 / 48%) 62%, transparent 100%);
+    }
+
+    @media #{$xxl} {
+        padding-top: 120px;
+    }
+    @media #{$xl} {
+        padding-top: 110px;
+    }
+    @media #{$lg} {
+        padding-top: 100px;
+    }
+    @media #{$md} {
+        padding: 90px 0 30px;
+    }
+    @media #{$xs} {
+        padding: 70px 0 20px;
+    }
+}
+
+// rock photo (10%) on the lower 1098, a white glow on top and the orange one on the bottom edge
+.ns-footer-1-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    &-img {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1098px;
+        opacity: .1;
+    }
+
+    &-glow {
+        position: absolute;
+        left: 50%;
+        width: 1920px;
+        transform: translateX(-50%);
+
+        &.is-top {
+            top: 0;
+            height: 423px;
+        }
+        &.is-bottom {
+            bottom: 0;
+            height: 390px;
+        }
+    }
+}
+
+.ns-footer-1-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+
+    @media #{$md, $xs} {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 36px;
+    }
+}
+
+.ns-footer-1-title {
+    font-size: 92px;
+    line-height: 96px;
+
+    @media #{$xxl} {
+        font-size: 80px;
+        line-height: 84px;
+    }
+    @media #{$xl} {
+        font-size: 72px;
+        line-height: 76px;
+    }
+    @media #{$lg} {
+        font-size: 64px;
+        line-height: 68px;
+    }
+    @media #{$md} {
+        font-size: 56px;
+        line-height: 60px;
+    }
+    @media #{$xs} {
+        font-size: 44px;
+        line-height: 48px;
+    }
+}
+
+// 664x72 orange pill; on hover a dark ellipse floods up from the bottom, the label opens up and the arrow turns
+.ns-footer-1-cta {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 664px;
+    height: 72px;
+    border-radius: 160px;
+    background-color: var(--ns-clr-pr-1);
+    font-family: var(--ns-font-2);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ns-clr-white);
+    box-shadow: 0 0 0 0 rgb(253 63 0 / 0%);
+    transition: box-shadow .6s ease;
+
+    // ellipse 120% wide so its curved top reads as a wave while rising
+    &::before {
+        content: "";
+        position: absolute;
+        left: -10%;
+        top: 100%;
+        z-index: -1;
+        width: 120%;
+        height: 300%;
+        border-radius: 50%;
+        background-color: #111111;
+        transition: transform .7s cubic-bezier(.76, 0, .24, 1);
+    }
+
+    .text {
+        letter-spacing: 0;
+        transition: letter-spacing .7s cubic-bezier(.76, 0, .24, 1);
+    }
+
+    i {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 20px;
+        transition: transform .7s cubic-bezier(.76, 0, .24, 1), background-color .5s ease, color .5s ease;
+    }
+
+    &:hover {
+        color: var(--ns-clr-white);
+        box-shadow: 0 0 0 6px rgb(253 63 0 / 18%);
+
+        &::before {
+            transform: translateY(-62%);
+        }
+
+        .text {
+            letter-spacing: .06em;
+        }
+
+        i {
+            background-color: var(--ns-clr-pr-1);
+            transform: rotate(-45deg);
+        }
+    }
+
+    @media #{$xxl} {
+        width: 560px;
+    }
+    @media #{$xl} {
+        width: 460px;
+    }
+    @media #{$lg} {
+        width: 380px;
+        height: 64px;
+        font-size: 22px;
+    }
+    @media #{$md, $xs} {
+        width: 100%;
+        height: 64px;
+        font-size: 22px;
+    }
+}
+
+// full-width 12% rule, 42 under the cta row and 81 above the columns
+.ns-footer-1-line {
+    height: 1px;
+    margin: 42px 0 81px;
+    background-color: rgb(255 255 255 / 12%);
+
+    @media #{$lg} {
+        margin: 40px 0 70px;
+    }
+    @media #{$md} {
+        margin: 40px 0 60px;
+    }
+    @media #{$xs} {
+        margin: 36px 0 50px;
+    }
+}
+
+// 311 / 258 / 420 columns on the 1400 container (contact a little wider so the address keeps 2 lines)
+.ns-footer-1-main {
+    display: grid;
+    grid-template-columns: 311px 290px 420px;
+    justify-content: space-between;
+    gap: 40px;
+
+    @media #{$xl} {
+        grid-template-columns: 311px 290px 360px;
+    }
+    @media #{$lg} {
+        grid-template-columns: 300px 250px 300px;
+    }
+    @media #{$md} {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 50px 30px;
+    }
+    @media #{$xs} {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 44px;
+    }
+}
+
+.ns-footer-1-col.is-services {
+    @media #{$md} {
+        grid-column: 1 / -1;
+    }
+}
+
+.ns-footer-1-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+        color: rgb(255 255 255 / 80%);
+    }
+
+    a {
+        transition: color .3s ease;
+
+        &:hover {
+            color: var(--ns-clr-pr-1);
+        }
+    }
+
+    .sep {
+        font-size: 16px;
+    }
+}
+
+// 56 round #212121 buttons, 8 apart, 40 under the links
+.ns-footer-1-social {
+    display: flex;
+    gap: 8px;
+    margin-top: 40px;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background-color: var(--ns-clr-bg-3);
+        font-size: 18px;
+        color: var(--ns-clr-white);
+        transition: background-color .3s ease;
+
+        &:hover {
+            background-color: var(--ns-clr-pr-1);
+            color: var(--ns-clr-white);
+        }
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+// yellow 15px label over a 22px value, groups 28 apart
+.ns-footer-1-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    & + & {
+        margin-top: 28px;
+    }
+
+    .label {
+        font-size: 15px;
+        line-height: 20px;
+        color: var(--ns-clr-sd-1);
+    }
+
+    .value {
+        font-size: 22px;
+        line-height: 28px;
+        color: var(--ns-clr-white);
+
+        @media #{$xs} {
+            font-size: 20px;
+        }
+    }
+
+    a.value {
+        transition: color .3s ease;
+
+        &:hover {
+            color: var(--ns-clr-pr-1);
+        }
+    }
+}
+
+.ns-footer-1-services-title {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgb(255 255 255 / 24%);
+    font-family: var(--ns-font-1);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 28px;
+    color: var(--ns-clr-white);
+
+    .has-clr {
+        color: var(--ns-clr-pr-1);
+    }
+}
+
+// each row: 24 text, 16 gap, a 24% rule; rows 8 apart
+.ns-footer-1-services {
+    margin-top: 16px;
+
+    li {
+        padding-bottom: 16px;
+        border-bottom: 1px solid rgb(255 255 255 / 24%);
+
+        & + li {
+            margin-top: 8px;
+        }
+    }
+
+    a {
+        display: inline-block;
+        font-size: 16px;
+        line-height: 24px;
+        color: rgb(255 255 255 / 80%);
+        transition: color .3s ease, transform .3s ease;
+
+        &:hover {
+            color: var(--ns-clr-white);
+            transform: translateX(6px);
+        }
+    }
+}
+
+// 1840x388 banner, 40 in from the sides and 80 under the columns; the word is sized in cqi so it scales with it
+.ns-footer-1-brand {
+    position: relative;
+    aspect-ratio: 1840 / 388;
+    margin: 80px 40px 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #DC0918 0%, #FDA602 99%);
+    overflow: hidden;
+    container-type: inline-size;
+    isolation: isolate;
+
+    &-img {
+        position: absolute;
+        inset: 0;
+        opacity: .48;
+        mix-blend-mode: luminosity;
+    }
+
+    // 464px at 1840 wide, 52 in and 115 down
+    &-word {
+        position: absolute;
+        top: 6.25cqi;
+        left: 2.83cqi;
+        font-size: 25.22cqi;
+        line-height: .8;
+        white-space: nowrap;
+        color: var(--ns-clr-black);
+        mix-blend-mode: overlay;
+    }
+
+    @media #{$lg} {
+        margin: 70px 30px 0;
+    }
+    @media #{$md} {
+        margin: 60px 20px 0;
+        border-radius: 16px;
+    }
+    @media #{$xs} {
+        margin: 50px 12px 0;
+        border-radius: 12px;
+    }
+}
+
+/*
+    footer-end
+*/
