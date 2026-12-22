@@ -574,6 +574,379 @@
     }
 }
 
+// hero-2 — light page, orange photo panel right, project strip scrolling up on the left, the man in between.
+// Built on the 1920 x 940 frame: every size / offset is design px x --s, and offsets hang from the center like the design
+.ns-hero-2-area {
+    --s: 1;
+
+    position: relative;
+    height: calc(940px * var(--s));
+    background-color: var(--ns-clr-bg-4);
+    overflow: hidden;
+
+    @media #{$xxxl} {
+        --s: .9;
+    }
+    @media #{$xxl} {
+        --s: .8;
+    }
+    @media #{$xl} {
+        --s: .7;
+    }
+    @media #{$lg} {
+        --s: .58;
+    }
+    @media #{$md, $xs} {
+        height: auto;
+        padding-top: 130px;
+    }
+    @media #{$xs} {
+        padding-top: 100px;
+    }
+}
+
+.ns-hero-2 {
+
+    // 1046 wide from 86px left of center; the bottom-right corner is cut 307px on the diagonal
+    &-bg {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(50% - 86px * var(--s));
+        right: 0;
+        background-color: var(--ns-clr-pr-1);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 307px * var(--s)), calc(100% - 307px * var(--s)) 100%, 0 100%);
+
+        @media #{$md, $xs} {
+            left: 0;
+            clip-path: none;
+        }
+    }
+
+    // the flame photo at 40% over the orange, as figma stacks the fills
+    &-bg-img {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: .4;
+    }
+
+    // 516 wide, 288 tall tiles 8 apart
+    &-gallery {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 16px;
+        width: calc(516px * var(--s));
+        overflow: hidden;
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+    }
+
+    &-gallery-track {
+        display: flex;
+        flex-direction: column;
+        gap: calc(8px * var(--s));
+        margin-top: calc(-98px * var(--s));
+    }
+
+    &-gallery-item {
+        flex: none;
+        height: calc(288px * var(--s));
+        border-radius: 12px;
+    }
+
+    // "Nex / studio" in soft light behind the man, the vertical word over him
+    &-word {
+        position: absolute;
+        font-family: var(--ns-font-3);
+        line-height: .7;
+        white-space: nowrap;
+        color: #050505;
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+
+        &.is-nex {
+            top: calc(75px * var(--s));
+            left: calc(50% - 96px * var(--s));
+            font-size: calc(271px * var(--s));
+            font-weight: 600;
+            opacity: .42;
+        }
+
+        &.is-studio {
+            top: calc(245px * var(--s));
+            left: calc(50% + 35px * var(--s));
+            font-size: calc(221px * var(--s));
+            font-weight: 600;
+            opacity: .27;
+        }
+
+        // reads bottom to top, 135 wide, runs 84px past the bottom edge
+        &.is-vertical {
+            left: calc(50% - 408px * var(--s));
+            bottom: calc(-84px * var(--s));
+            font-size: calc(200px * var(--s));
+            font-weight: 700;
+            line-height: .675;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+    }
+
+    // 720 x 860, 545px left of center, standing on the bottom edge
+    &-man {
+        position: absolute;
+        left: calc(50% - 545px * var(--s));
+        bottom: 0;
+        width: calc(720px * var(--s));
+        aspect-ratio: 720 / 860;
+
+        @media #{$md, $xs} {
+            position: relative;
+            left: auto;
+            width: min(560px, 92%);
+            margin: 50px auto 0;
+        }
+    }
+
+    // 328 x 196 photo with a 4px white rim, a 304 x 120 glass plate peeking 24 under it
+    &-card {
+        position: absolute;
+        top: calc(143px * var(--s));
+        left: calc(50% + 452px * var(--s));
+        width: calc(328px * var(--s));
+        height: calc(220px * var(--s));
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+    }
+
+    &-card-glass {
+        position: absolute;
+        top: calc(100px * var(--s));
+        left: calc(12px * var(--s));
+        width: calc(304px * var(--s));
+        height: calc(120px * var(--s));
+        border-radius: 12px;
+        background-color: rgb(255 255 255 / 32%);
+        backdrop-filter: blur(24px);
+        box-shadow: 0 8px 16px rgb(0 0 0 / 12%);
+    }
+
+    &-card-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(196px * var(--s));
+        border-radius: 12px;
+        box-shadow: 0 0 0 4px var(--ns-clr-white), 0 8px 16px rgb(0 0 0 / 48%);
+    }
+
+    // 98px award badge on the card's left edge
+    &-sticker {
+        position: absolute;
+        top: calc(212px * var(--s));
+        left: calc(50% + 403px * var(--s));
+        width: calc(98px * var(--s));
+        aspect-ratio: 1;
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+    }
+
+    // 576 wide in figma, 124px right of center, 456 down; 610 here so the browser keeps the title on 3 lines
+    &-content {
+        position: absolute;
+        top: calc(456px * var(--s));
+        left: calc(50% + 124px * var(--s));
+        width: calc(610px * var(--s));
+
+        @media #{$md, $xs} {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: auto;
+            max-width: 640px;
+            padding: 0 30px;
+        }
+        @media #{$xs} {
+            padding: 0 15px;
+        }
+    }
+
+    &-title {
+        margin: 0;
+        font-family: var(--ns-font-3);
+        font-size: calc(72px * var(--s));
+        font-weight: 700;
+        line-height: .944;
+        letter-spacing: -.014em;
+        color: var(--ns-clr-white);
+
+        @media #{$md} {
+            font-size: 60px;
+        }
+        @media #{$xs} {
+            font-size: 42px;
+        }
+    }
+
+    &-text {
+        max-width: calc(576px * var(--s));
+        margin: 20px 0 0;
+        font-family: var(--ns-font-1);
+        font-size: max(16px, 18px * var(--s));
+        line-height: 1.56;
+        color: rgb(255 255 255 / 80%);
+
+        @media #{$lg} {
+            margin-top: 14px;
+        }
+    }
+
+    // 144 x 52 black label + the 52px orange arrow tile with its cut corner
+    &-btn {
+        display: inline-flex;
+        align-items: center;
+        margin-top: 32px;
+
+        .text {
+            display: inline-flex;
+            align-items: center;
+            height: 52px;
+            padding: 0 28px;
+            background-color: var(--ns-clr-black);
+            font-family: var(--ns-font-3);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1;
+            color: var(--ns-clr-white);
+            transition: background-color .4s ease;
+        }
+
+        .icon {
+            display: inline-flex;
+            width: 52px;
+            height: 52px;
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .shape {
+                fill: var(--ns-clr-pr-1);
+                transition: fill .4s ease;
+            }
+
+            path:not(.shape) {
+                transform-origin: 26px 26px;
+                transition: transform .4s ease;
+            }
+        }
+
+        &:hover {
+            .text {
+                background-color: var(--ns-clr-pr-1);
+            }
+
+            .shape {
+                fill: var(--ns-clr-black);
+            }
+
+            path:not(.shape) {
+                transform: rotate(45deg);
+            }
+        }
+
+        @media #{$lg} {
+            margin-top: 22px;
+        }
+    }
+
+    // 144 x 152 group 20px off the corner: fb / ig / in zigzag, label left of ig
+    &-social {
+        position: absolute;
+        right: 20px;
+        bottom: 20px;
+        width: 144px;
+        height: 152px;
+
+        a {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--ns-clr-white);
+            box-shadow: 0 0 8px rgb(0 0 0 / 4%);
+            font-size: 18px;
+            color: var(--ns-clr-black);
+            transition: background-color .3s ease, color .3s ease;
+
+            &:hover {
+                background-color: var(--ns-clr-pr-1);
+                color: var(--ns-clr-white);
+            }
+
+            &.is-fb {
+                top: 0;
+                left: 48px;
+            }
+
+            &.is-ig {
+                top: 52px;
+                left: 96px;
+            }
+
+            &.is-in {
+                top: 104px;
+                left: 48px;
+            }
+        }
+
+        @media #{$lg} {
+            transform: scale(.85);
+            transform-origin: right bottom;
+        }
+        @media #{$xs} {
+            display: none;
+        }
+    }
+
+    &-social-label {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 84px;
+        font-family: var(--ns-font-3);
+        font-size: 16px;
+        line-height: 20px;
+        text-align: right;
+        text-transform: uppercase;
+        color: var(--ns-clr-p-2);
+
+        .has-clr {
+            display: block;
+            color: var(--ns-clr-pr-1);
+        }
+    }
+}
+
 /*
     hero-end
 */

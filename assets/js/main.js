@@ -549,6 +549,44 @@ function nsTestimonial1() {
 
 nsTestimonial1();
 
+// service-2 — a name (hover / click) shows its card; the ruler's long tick slides to it, snapped to the 17px tick grid
+function nsService2() {
+	document.querySelectorAll(".ns-service-2-area").forEach(function (area) {
+		var tabs = area.querySelectorAll(".ns-service-2-tab");
+		var cards = area.querySelectorAll(".ns-service-2-card");
+		var ruler = area.querySelector(".ns-service-2-ruler");
+		var mark = area.querySelector(".ns-service-2-ruler-mark");
+
+		var moveMark = function (tab) {
+			if (!ruler || !ruler.offsetParent) return;
+			var r = tab.getBoundingClientRect();
+			var y = r.top + r.height / 2 - ruler.getBoundingClientRect().top;
+			mark.style.transform = "translateY(" + (Math.round(y / 17) * 17 - 51) + "px)";
+		};
+
+		var activate = function (i) {
+			tabs.forEach(function (t, k) { t.classList.toggle("is-active", k === i); });
+			cards.forEach(function (c, k) { c.classList.toggle("is-active", k === i); });
+			moveMark(tabs[i]);
+		};
+
+		tabs.forEach(function (tab, i) {
+			tab.addEventListener("mouseenter", function () { activate(i); });
+			tab.addEventListener("click", function () { activate(i); });
+		});
+
+		var start = Array.prototype.findIndex.call(tabs, function (t) { return t.classList.contains("is-active"); });
+		activate(start < 0 ? 0 : start);
+		// fonts and the title split move the list after the first pass, so place the tick again then
+		var replace = function () { moveMark(area.querySelector(".ns-service-2-tab.is-active") || tabs[0]); };
+		window.addEventListener("resize", replace);
+		window.addEventListener("load", replace);
+		if (document.fonts) document.fonts.ready.then(replace);
+		ScrollTrigger.addEventListener("refresh", replace);
+	});
+}
+nsService2();
+
 // footer-1 brand — the letters rise one by one on scroll
 function nsFooter1Brand() {
 	var el = document.querySelector(".ns-footer-1-brand");

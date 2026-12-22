@@ -165,6 +165,160 @@
     100% { opacity: .3; mask-position: 0 100%; }
 }
 
+// client-2 — centered head over a 5 x 2 logo grid; a hovered logo cell shows its photo behind the logo
+.ns-client-2-area {
+    position: relative;
+    padding: 128px 0 136px;
+    background-color: var(--ns-clr-bg-1);
+    overflow: hidden;
+
+    // the 2px rule on top, white fading out to the edges
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        height: 2px;
+        background: radial-gradient(50% 50% at 50% 50%, #ffffff 62%, #000000 100%);
+        opacity: .32;
+    }
+
+    @media #{$lg} {
+        padding: 100px 0 110px;
+    }
+    @media #{$md} {
+        padding: 90px 0;
+    }
+    @media #{$xs} {
+        padding: 70px 0;
+    }
+}
+
+.ns-client-2 {
+
+    // 1920 x 467 soft light from the top
+    &-glow {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 1920px;
+        height: 467px;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    &-head {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+    }
+
+    &-title {
+        max-width: 857px;
+
+        @media #{$xs} {
+            br {
+                display: none;
+            }
+        }
+    }
+
+    // 1386 wide; cells share their 1px #3d3d3d lines
+    &-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        max-width: 1386px;
+        margin: 60px auto 0;
+        border-top: 1px solid #3d3d3d;
+        border-left: 1px solid #3d3d3d;
+
+        @media #{$lg} {
+            margin-top: 50px;
+        }
+        @media #{$md} {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin-top: 44px;
+        }
+        @media #{$xs} {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 40px;
+        }
+    }
+
+    &-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 204px;
+        border-right: 1px solid #3d3d3d;
+        border-bottom: 1px solid #3d3d3d;
+        overflow: hidden;
+
+        // the closing cell: two columns wide (one in the 3-column grid)
+        &.is-wide {
+            grid-column: span 2;
+
+            @media #{$md} {
+                grid-column: span 1;
+            }
+        }
+
+        &:hover .ns-client-2-item-img {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @media #{$xl} {
+            height: 180px;
+        }
+        @media #{$lg} {
+            height: 150px;
+        }
+        @media #{$md} {
+            height: 150px;
+        }
+        @media #{$xs} {
+            height: 120px;
+        }
+    }
+
+    &-item-img {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.1);
+        transition: opacity .5s ease, transform .8s cubic-bezier(.65, 0, .35, 1);
+    }
+
+    &-wide-img {
+        position: absolute;
+        inset: 0;
+    }
+
+    // a 64px tall box, 55% of the cell wide; each logo fits inside at its own shape
+    &-logo {
+        position: relative;
+        width: 55%;
+        max-width: 170px;
+        height: 64px;
+
+        @media #{$lg, $md} {
+            height: 54px;
+        }
+        @media #{$xs} {
+            width: 60%;
+            height: 44px;
+        }
+    }
+}
+
 /*
     client-end
 */

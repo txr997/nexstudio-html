@@ -81,6 +81,7 @@
     font-size: 15px;
     font-weight: 500;
     line-height: 24px;
+    letter-spacing: 1px;
     color: var(--ns-clr-pr-1);
 
     svg {
@@ -89,6 +90,11 @@
         width: 14px;
         height: 14px;
         fill: currentColor;
+
+        // the right-hand icon mirrors the left one
+        &.is-flip {
+            transform: scaleX(-1);
+        }
     }
 }
 
@@ -154,6 +160,11 @@
 
     &:is(.has-white) {
         color: var(--ns-clr-h-1);
+    }
+
+    // wa_char_rise words are overflow-hidden inline-blocks that sit on their bottom edge; top keeps the 60 line
+    .wa_char_rise_word {
+        vertical-align: top;
     }
 
     @media #{$xl} {

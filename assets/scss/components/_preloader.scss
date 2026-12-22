@@ -38,7 +38,9 @@ html.ns-preloading {
         &::after {
             content: attr(data-text);
             position: absolute;
-            inset: 0;
+            // line-height .8 cuts the cap tops out of the box; grow it .2em each way so the gradient covers them
+            inset: -.2em 0;
+            padding-top: .2em;
             background: var(--ns-grad-1);
             -webkit-background-clip: text;
             background-clip: text;

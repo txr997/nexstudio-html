@@ -151,6 +151,225 @@
     }
 }
 
+// header-2 — a black notched bar hangs from the top, the logo tab sits in its dip and the navs either side of center
+.ns-header-2-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9;
+    transition: transform .5s cubic-bezier(.18,.82,.41,1);
+
+    // sticky (main-common.js): parked above the screen, comes down when scrolling up
+    &.wa_sticky {
+        position: fixed;
+        transform: translateY(-100%);
+    }
+
+    &.wa_sticky_show {
+        transform: translateY(0);
+    }
+}
+
+.ns-header-2 {
+
+    // 1398 x 80; the shape stretches only sideways, so its notches keep their size
+    &-bar {
+        position: relative;
+        width: min(1398px, calc(100% - 40px));
+        height: 80px;
+        margin: 0 auto;
+
+        @media #{$lg, $md, $xs} {
+            width: calc(100% - 30px);
+            height: 72px;
+        }
+    }
+
+    &-bar-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        @media #{$lg, $md, $xs} {
+            display: none;
+        }
+    }
+
+    // both navs end 128px off center, clear of the logo tab
+    &-nav {
+        position: absolute;
+        top: 0;
+        height: 100%;
+
+        &.is-left {
+            right: calc(50% + 128px);
+        }
+
+        &.is-right {
+            left: calc(50% + 127px);
+        }
+
+        > ul {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            height: 100%;
+
+            > li {
+                position: relative;
+                display: flex;
+                align-items: center;
+                height: 100%;
+
+                > a {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 2px;
+                    font-family: var(--ns-font-1);
+                    font-size: 16px;
+                    line-height: 1;
+                    white-space: nowrap;
+                    color: var(--ns-clr-white);
+                    transition: color .3s ease;
+
+                    svg {
+                        width: 13px;
+                        height: 13px;
+                        transition: transform .3s ease;
+                    }
+                }
+
+                &.is-active > a {
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+
+                &:hover > a {
+                    color: var(--ns-clr-pr-1);
+
+                    svg {
+                        transform: rotate(180deg);
+                    }
+                }
+
+                &:hover > .ns-header-2-submenu {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        @media #{$lg, $md, $xs} {
+            display: none;
+        }
+    }
+
+    &-submenu {
+        position: absolute;
+        top: calc(100% - 4px);
+        left: -16px;
+        z-index: 2;
+        min-width: 210px;
+        padding: 10px;
+        border-radius: 12px;
+        background-color: var(--ns-clr-bg-1);
+        box-shadow: 0 16px 32px rgb(0 0 0 / 24%);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity .3s ease, transform .3s ease, visibility .3s;
+
+        a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: var(--ns-font-1);
+            font-size: 15px;
+            line-height: 1.3;
+            color: rgb(255 255 255 / 80%);
+            transition: color .3s ease, background-color .3s ease;
+
+            &:hover {
+                background-color: var(--ns-clr-bg-3);
+                color: var(--ns-clr-pr-1);
+            }
+        }
+    }
+
+    // 270 x 72 tab with a dark gradient, logo 157 x 40
+    &-logo {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 270px;
+        height: 72px;
+        padding-bottom: 6px;
+        transform: translateX(-50%);
+
+        @media #{$xs} {
+            width: 210px;
+            height: 56px;
+            padding-bottom: 4px;
+        }
+    }
+
+    &-logo-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    &-logo-img {
+        position: relative;
+        width: 157px;
+        height: 40px;
+
+        @media #{$xs} {
+            width: 124px;
+            height: 32px;
+        }
+    }
+
+    // only below 1200, where the navs move into the offcanvas
+    &-toggle {
+        position: absolute;
+        top: 12px;
+        right: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background-color: var(--ns-clr-bg-1);
+        font-size: 20px;
+        color: var(--ns-clr-white);
+        transition: background-color .3s ease;
+
+        &:hover {
+            background-color: var(--ns-clr-pr-1);
+        }
+
+        @media #{$lg, $md, $xs} {
+            display: inline-flex;
+        }
+
+        @media #{$xs} {
+            top: 8px;
+            width: 44px;
+            height: 44px;
+        }
+    }
+}
+
 /*
     header-end
 */
