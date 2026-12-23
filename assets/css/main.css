@@ -1263,7 +1263,7 @@ input:focus::placeholder, textarea:focus::placeholder {
   font-family: var(--ns-font-2);
   font-size: 76px;
   font-weight: 700;
-  line-height: 80px;
+  line-height: 74px;
   text-transform: capitalize;
   color: var(--ns-clr-h-1);
 }
@@ -3133,6 +3133,7 @@ html.ns-preloading {
   font-weight: 800;
   line-height: 1.0154;
   color: var(--ns-clr-white);
+  letter-spacing: -0.01em;
 }
 .ns-hero-1-title span {
   position: absolute;
@@ -3185,6 +3186,7 @@ html.ns-preloading {
   overflow: hidden;
   perspective: 800px;
   pointer-events: none;
+  letter-spacing: -0.01em;
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
   .ns-hero-1-outline {
@@ -3194,9 +3196,9 @@ html.ns-preloading {
 .ns-hero-1-woman {
   position: absolute;
   bottom: 0;
-  left: calc(360px * var(--s));
+  left: calc(345px * var(--s));
   z-index: 2;
-  width: calc(900px * var(--s));
+  width: calc(930px * var(--s));
   aspect-ratio: 900/880;
 }
 @media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), (max-width: 767px) {
@@ -3204,7 +3206,7 @@ html.ns-preloading {
     order: 4;
     position: relative;
     left: auto;
-    width: 640px;
+    width: 665px;
     max-width: 100%;
     margin-top: auto;
     padding-top: 50px;
@@ -4212,7 +4214,7 @@ html.ns-preloading {
 
 .ns-about-1-title {
   font-size: 100px;
-  line-height: 104px;
+  line-height: 97px;
   color: var(--ns-clr-h-1);
 }
 .ns-about-1-title .line {
@@ -5762,7 +5764,7 @@ html.ns-preloading {
   font-family: var(--ns-font-2);
   font-size: 76px;
   font-weight: 800;
-  line-height: 80px;
+  line-height: 74px;
   letter-spacing: -1px;
   text-transform: uppercase;
   color: var(--ns-clr-h-1);
@@ -5794,6 +5796,9 @@ html.ns-preloading {
     font-size: 40px;
     line-height: 44px;
   }
+}
+.ns-counter-1-title div {
+  text-transform: uppercase !important;
 }
 
 .ns-counter-1-grid {
@@ -6370,7 +6375,7 @@ html.ns-preloading {
 }
 .ns-portfolio-1-cta-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -8467,7 +8472,7 @@ html.ns-preloading {
 
 .ns-footer-1-title {
   font-size: 92px;
-  line-height: 96px;
+  line-height: 88px;
 }
 @media only screen and (min-width: 1400px) and (max-width: 1599px) {
   .ns-footer-1-title {

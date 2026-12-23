@@ -425,7 +425,9 @@ function nsProcess1Cards() {
 		tl.fromTo(q(1), { x: 0, y: -400, scale: .2 }, home(), 0)
 			.fromTo(q(4), { x: 0, y: 400, scale: .2 }, home(), 0)
 			.fromTo(q(2), { x: -400, y: 0, scale: .2 }, home(), 0)
-			.fromTo(q(3), { x: 400, y: 0, scale: .2 }, home(), 0);
+			.fromTo(q(3), { x: 400, y: 0, scale: .2 }, home(), 0)
+			// empty tail ≈ the extra 40vh: the finished grid holds before the section scrolls away
+			.to({}, { duration: .12 });
 
 		// the wrap just grew a screen taller: re-measure every trigger below it
 		ScrollTrigger.refresh();
@@ -536,6 +538,9 @@ function nsTestimonial1() {
 			tl.fromTo(cards[i], { rotateX: -30, rotateY: 10, rotateZ: -2, y: below, filter: "blur(10px)" },
 				{ rotateX: 0, rotateY: 0, rotateZ: 0, y: 0, filter: "blur(0px)", duration: 1, ease: "none" }, i - 1);
 		}
+
+		// empty tail for the extra 40vh (a card = 1 per screen): the full stack holds before the section scrolls away
+		tl.to({}, { duration: .4 });
 
 		// the wrap just grew three screens taller: re-measure every trigger below it
 		ScrollTrigger.refresh();

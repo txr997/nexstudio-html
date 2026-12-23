@@ -182,7 +182,7 @@
     }
 
     &.is-scroll {
-        height: calc(580px + 100vh * 3);
+        height: calc(580px + 100vh * 3 + 40vh); // + 40vh hold after the last card (main.js)
     }
 }
 

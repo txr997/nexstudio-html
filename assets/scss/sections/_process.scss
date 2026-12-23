@@ -74,7 +74,7 @@
     height: calc(938px * var(--ns-process-scale));
 
     &.is-scroll {
-        height: calc(938px * var(--ns-process-scale) + 100vh);
+        height: calc(938px * var(--ns-process-scale) + 140vh); // 100vh fly-in + 40vh hold (main.js)
     }
 
     @media #{$xs} {
