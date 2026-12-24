@@ -426,6 +426,509 @@
     }
 }
 
+// footer-2 — black: title + button, a ruler, logo / links / social, a ruled band with contact + newsletter, the legal row
+.ns-footer-2-area {
+    position: relative;
+    padding-top: 128px;
+    background-color: var(--ns-clr-black);
+    overflow: hidden;
+
+    @media #{$lg} {
+        padding-top: 100px;
+    }
+    @media #{$md} {
+        padding-top: 90px;
+    }
+    @media #{$xs} {
+        padding-top: 70px;
+    }
+}
+
+.ns-footer-2 {
+
+    // 1920 x 736 photo at 24% from 358 down; figma's #111 top-to-clear gradient over it = fading in across its full height
+    &-bg {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 736px;
+        opacity: .24;
+        mask-image: linear-gradient(180deg, transparent 0%, #000000 100%);
+        pointer-events: none;
+    }
+
+    // figma's word as an svg (white fading down, 10% baked in): 1273 x 289, flush to the top-right
+    &-word {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 1273px;
+        aspect-ratio: 1273 / 289;
+        pointer-events: none;
+
+        @media #{$xxl, $xl} {
+            width: 1000px;
+        }
+        @media #{$lg, $md} {
+            width: 760px;
+        }
+        @media #{$xs} {
+            width: 92%;
+        }
+    }
+
+    &-top {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 40px;
+
+        @media #{$md, $xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 30px;
+        }
+    }
+
+    &-title {
+        max-width: 761px;
+    }
+
+    &-btn {
+        --btn-text-bg: var(--ns-clr-pr-2);
+        --btn-tile: var(--ns-clr-white);
+        --btn-arrow: var(--ns-clr-black);
+        --btn-radius: 5px 0 0 5px;
+
+        flex: none;
+    }
+
+    // the 2068 x 22 ruler at 32%, centred
+    &-ruler {
+        position: relative;
+        left: 50%;
+        width: 2068px;
+        height: 22px;
+        margin-top: 62px;
+        opacity: .32;
+        transform: translateX(-50%);
+
+        @media #{$lg, $md, $xs} {
+            margin-top: 50px;
+        }
+    }
+
+    // logo column 445 on the left; the three link columns 80 apart on the right
+    &-main {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        margin-top: 58px;
+        padding-bottom: 80px;
+
+        @media #{$lg, $md, $xs} {
+            flex-direction: column;
+            gap: 50px;
+            margin-top: 50px;
+            padding-bottom: 60px;
+        }
+    }
+
+    &-about {
+        max-width: 445px;
+    }
+
+    &-logo {
+        display: block;
+        width: 189px;
+        height: 48px;
+    }
+
+    &-text {
+        margin: 28px 0 0;
+        font-family: var(--ns-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(255 255 255 / 80%);
+
+        @media #{$xl, $lg, $md, $xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-mail {
+        display: inline-block;
+        margin-top: 32px;
+        font-family: var(--ns-font-1);
+        font-size: 44px;
+        line-height: 48px;
+        color: var(--ns-clr-white);
+        transition: color .3s ease;
+
+        &:hover {
+            color: var(--ns-clr-pr-1);
+        }
+
+        @media #{$xl} {
+            font-size: 36px;
+            line-height: 42px;
+        }
+        @media #{$md} {
+            font-size: 32px;
+            line-height: 38px;
+        }
+        @media #{$xs} {
+            font-size: 26px;
+            line-height: 32px;
+        }
+    }
+
+    &-cols {
+        display: flex;
+        gap: 80px;
+
+        @media #{$xxl} {
+            gap: 50px;
+        }
+        @media #{$xl} {
+            gap: 36px;
+        }
+        @media #{$md, $xs} {
+            flex-wrap: wrap;
+            gap: 40px 50px;
+        }
+    }
+
+    &-heading {
+        margin: 0 0 24px;
+        font-family: var(--ns-font-3);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        text-transform: uppercase;
+        color: var(--ns-clr-pr-2);
+    }
+
+    &-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        a {
+            font-family: var(--ns-font-1);
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 28px;
+            color: rgb(255 255 255 / 80%);
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--ns-clr-pr-1);
+            }
+
+            @media #{$xl, $lg, $md, $xs} {
+                font-size: 16px;
+                line-height: 26px;
+            }
+        }
+    }
+
+    // 52 discs at white 12%; the active / hovered one opens to an orange pill with its name
+    // a fixed 318 (figma): the pill's width changes with its label, which would shift the columns beside it
+    &-social {
+        display: flex;
+        gap: 6px;
+        width: 318px;
+        max-width: 100%;
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            min-width: 52px;
+            height: 52px;
+            padding: 0 16px;
+            border-radius: 70px;
+            background-color: rgb(255 255 255 / 12%);
+            font-size: 18px;
+            line-height: 1;
+            color: var(--ns-clr-white);
+            transition: background-color .4s ease, gap .4s ease;
+
+            svg {
+                flex: none;
+                width: 16px;
+                height: 16px;
+            }
+
+            span {
+                max-width: 0;
+                overflow: hidden;
+                font-family: var(--ns-font-1);
+                font-size: 15px;
+                white-space: nowrap;
+                transition: max-width .5s cubic-bezier(.22, 1, .36, 1);
+            }
+
+            &.is-active,
+            &:hover {
+                gap: 6px;
+                padding: 0 22px;
+                background-color: var(--ns-clr-pr-2);
+
+                span {
+                    max-width: 90px;
+                }
+            }
+        }
+
+        // the pill moves to whichever disc is hovered
+        &:hover a.is-active:not(:hover) {
+            gap: 0;
+            padding: 0 16px;
+            background-color: rgb(255 255 255 / 12%);
+
+            span {
+                max-width: 0;
+            }
+        }
+    }
+
+    // 270 tall, a 1px white 24% rule above and below
+    &-band {
+        position: relative;
+        border-top: 1px solid rgb(255 255 255 / 24%);
+        border-bottom: 1px solid rgb(255 255 255 / 24%);
+
+        &-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+
+            @media #{$lg, $md, $xs} {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 40px;
+                padding: 50px 0;
+            }
+        }
+    }
+
+    &-contact {
+        display: flex;
+        gap: 98px;
+
+        @media #{$xxl, $xl} {
+            gap: 50px;
+        }
+        @media #{$xs} {
+            flex-direction: column;
+            gap: 30px;
+        }
+    }
+
+    &-info {
+        display: flex;
+        flex-direction: column;
+
+        span {
+            margin-bottom: 12px;
+            font-family: var(--ns-font-3);
+            font-size: 14px;
+            line-height: 24px;
+            text-transform: uppercase;
+            color: var(--ns-clr-sd-1);
+        }
+
+        p,
+        a {
+            margin: 0;
+            font-family: var(--ns-font-1);
+            font-size: 18px;
+            line-height: 28px;
+            color: var(--ns-clr-white);
+        }
+
+        p {
+            max-width: 328px;
+        }
+
+        a + a {
+            margin-top: 6px;
+        }
+
+        a:hover {
+            color: var(--ns-clr-pr-1);
+        }
+    }
+
+    &-news {
+        flex: none;
+        width: 588px;
+        padding: 41px 43px;
+        border-radius: 12px;
+        background-color: rgb(255 255 255 / 12%);
+        backdrop-filter: blur(8px);
+        clip-path: polygon(0 48px, 48px 0, 100% 0, 100% 100%, 0 100%);
+
+        @media #{$xl} {
+            width: 500px;
+            padding: 36px 32px;
+        }
+        @media #{$lg, $md, $xs} {
+            width: auto;
+        }
+        @media #{$xs} {
+            padding: 36px 20px 24px;
+        }
+
+        &-title {
+            margin: 0;
+            font-family: var(--ns-font-3);
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 32px;
+            color: var(--ns-clr-white);
+
+            @media #{$xs} {
+                font-size: 21px;
+                line-height: 28px;
+            }
+        }
+
+        &-text {
+            margin: 16px 0 0;
+            font-family: var(--ns-font-1);
+            font-size: 18px;
+            line-height: 28px;
+            color: rgb(255 255 255 / 80%);
+
+            @media #{$xl, $lg, $md, $xs} {
+                font-size: 16px;
+                line-height: 26px;
+            }
+        }
+
+        // 56 tall, 1px white ring, the yellow 128 x 44 button 6 in
+        &-form {
+            position: relative;
+            display: flex;
+            align-items: center;
+            height: 56px;
+            margin-top: 28px;
+            padding: 6px 6px 6px 24px;
+            border: 1px solid rgb(255 255 255 / 24%);
+            border-radius: 12px;
+            transition: border-color .3s ease;
+
+            &:focus-within {
+                border-color: var(--ns-clr-sd-1);
+            }
+
+            input {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                padding: 0;
+                border: 0;
+                outline: 0;
+                background: none;
+                font-family: var(--ns-font-1);
+                font-size: 16px;
+                line-height: 24px;
+                color: var(--ns-clr-white);
+
+                &::placeholder {
+                    color: rgb(255 255 255 / 48%);
+                }
+            }
+
+            button {
+                flex: none;
+                height: 44px;
+                padding: 0 24px;
+                border: 0;
+                border-radius: 8px;
+                background-color: var(--ns-clr-sd-1);
+                font-family: var(--ns-font-3);
+                font-size: 16px;
+                font-weight: 500;
+                letter-spacing: .3px;
+                color: var(--ns-clr-black);
+                transition: background-color .3s ease, color .3s ease;
+
+                &:hover {
+                    background-color: var(--ns-clr-pr-1);
+                    color: var(--ns-clr-white);
+                }
+
+                @media #{$xs} {
+                    padding: 0 16px;
+                }
+            }
+        }
+    }
+
+    &-bottom {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 29px 0 28px;
+
+        @media #{$md, $xs} {
+            flex-direction: column;
+            gap: 12px;
+            text-align: center;
+        }
+    }
+
+    &-copy {
+        margin: 0;
+        font-family: var(--ns-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: rgb(255 255 255 / 72%);
+
+        a {
+            font-weight: 600;
+            color: var(--ns-clr-white);
+        }
+    }
+
+    // links at 72%, a 64% slash between them
+    &-legal {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+
+        li + li::before {
+            content: "/";
+            margin: 0 20px;
+            color: rgb(255 255 255 / 46%);
+        }
+
+        a {
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            line-height: 24px;
+            color: rgb(255 255 255 / 72%);
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--ns-clr-pr-1);
+            }
+        }
+    }
+}
+
 /*
     footer-end
 */

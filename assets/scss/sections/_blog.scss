@@ -345,6 +345,203 @@
     }
 }
 
+// blog-2 — head on the left (468), two 428 x 506 post cards on the right, 52 apart
+.ns-blog-2-area {
+    padding: 128px 0;
+    background-color: var(--ns-clr-bg-4);
+
+    @media #{$lg} {
+        padding: 100px 0;
+    }
+    @media #{$md} {
+        padding: 90px 0;
+    }
+    @media #{$xs} {
+        padding: 70px 0;
+    }
+}
+
+.ns-blog-2 {
+
+    &-wrap {
+        display: grid;
+        grid-template-columns: 468px minmax(0, 1fr);
+        gap: 52px;
+        align-items: start;
+
+        @media #{$xxl} {
+            grid-template-columns: 420px minmax(0, 1fr);
+            gap: 40px;
+        }
+        @media #{$xl} {
+            grid-template-columns: 340px minmax(0, 1fr);
+            gap: 30px;
+        }
+        @media #{$lg, $md, $xs} {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 44px;
+        }
+    }
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &-title {
+        margin-top: 14px;
+    }
+
+    &-text {
+        margin: 20px 0 0;
+        font-family: var(--ns-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(0 0 0 / 80%);
+
+        @media #{$xl, $lg, $md, $xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-btn {
+        --btn-text-bg: var(--ns-clr-pr-2);
+        --btn-tile: var(--ns-clr-black);
+        --btn-arrow: var(--ns-clr-white);
+        --btn-radius: 5px 0 0 5px;
+
+        margin-top: 32px;
+    }
+
+    &-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+
+        @media #{$xl} {
+            gap: 16px;
+        }
+        @media #{$xs} {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    // white, 12 radius, the top-left corner cut at 60; the photo zooms on hover
+    &-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border-radius: 12px;
+        background-color: var(--ns-clr-white);
+        clip-path: polygon(0 60px, 60px 0, 100% 0, 100% 100%, 0 100%);
+        overflow: hidden;
+
+        &:hover .ns-blog-2-card-photo {
+            transform: scale(1.06);
+        }
+
+        // 428 x 296, flat along the bottom where it meets the body; the inner wrapper takes the zoom
+        &-img {
+            display: block;
+            aspect-ratio: 428 / 296;
+        }
+
+        &-photo {
+            height: 100%;
+            transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 20px 24px 20px;
+
+            @media #{$xl, $xs} {
+                padding: 20px;
+            }
+        }
+
+        &-title {
+            margin: 0;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed rgb(0 0 0 / 20%);
+            font-family: var(--ns-font-3);
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 28px;
+
+            a {
+                color: var(--ns-clr-black);
+                transition: color .3s ease;
+
+                &:hover {
+                    color: var(--ns-clr-pr-1);
+                }
+            }
+
+            @media #{$xl} {
+                font-size: 20px;
+                line-height: 26px;
+            }
+        }
+
+        // the date, a dashed divider, the excerpt
+        &-meta {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 28px;
+            margin-top: 20px;
+
+            time {
+                padding-right: 16px;
+                border-right: 1px dashed rgb(0 0 0 / 20%);
+                font-family: var(--ns-font-1);
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                white-space: nowrap;
+                color: rgb(253 63 0 / 80%);
+            }
+
+            p {
+                margin: 0;
+                font-family: var(--ns-font-1);
+                font-size: 16px;
+                line-height: 24px;
+                color: rgb(69 69 69 / 92%);
+            }
+
+            @media #{$xl} {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 10px;
+
+                time {
+                    padding-right: 0;
+                    border-right: 0;
+                }
+            }
+        }
+    }
+
+    // 36 tall yellow chip 14 / 15 in from the photo's top-right, its top-left corner cut at 14
+    &-tag {
+        position: absolute;
+        top: 14px;
+        right: 15px;
+        padding: 6px 15px;
+        border-radius: 4px;
+        background-color: var(--ns-clr-sd-1);
+        clip-path: polygon(0 10px, 10px 0, 100% 0, 100% 100%, 0 100%);
+        font-family: var(--ns-font-3);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--ns-clr-black);
+    }
+}
+
 /*
     blog-end
 */

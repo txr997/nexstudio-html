@@ -490,64 +490,14 @@
         }
     }
 
-    // 144 x 52 orange label (5px left corners) + the white 52px arrow tile
+    // the shared .ns-pr-btn-2 recoloured: orange label with 5px left corners, white tile, black arrow
     &-btn {
-        display: inline-flex;
-        align-items: center;
+        --btn-text-bg: var(--ns-clr-pr-2);
+        --btn-tile: var(--ns-clr-white);
+        --btn-arrow: var(--ns-clr-black);
+        --btn-radius: 5px 0 0 5px;
+
         margin-top: 32px;
-
-        .text {
-            display: inline-flex;
-            align-items: center;
-            height: 52px;
-            padding: 0 28px;
-            border-radius: 5px 0 0 5px;
-            background-color: var(--ns-clr-pr-2);
-            font-family: var(--ns-font-3);
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 1;
-            color: var(--ns-clr-white);
-            transition: background-color .4s ease, color .4s ease;
-        }
-
-        .icon {
-            display: inline-flex;
-            width: 52px;
-            height: 52px;
-
-            svg {
-                width: 100%;
-                height: 100%;
-            }
-
-            .shape {
-                fill: var(--ns-clr-white);
-                transition: fill .4s ease;
-            }
-
-            .arrow {
-                fill: var(--ns-clr-black);
-                transform-origin: 26px 26px;
-                transition: fill .4s ease, transform .4s ease;
-            }
-        }
-
-        &:hover {
-            .text {
-                background-color: var(--ns-clr-white);
-                color: var(--ns-clr-black);
-            }
-
-            .shape {
-                fill: var(--ns-clr-pr-2);
-            }
-
-            .arrow {
-                fill: var(--ns-clr-white);
-                transform: rotate(45deg);
-            }
-        }
     }
 
     // list sits 90 under the button, 19px left of the copy
@@ -580,11 +530,16 @@
         text-align: left;
         color: var(--ns-clr-white);
         opacity: .32;
-        transition: opacity .4s ease;
+        transition: opacity .4s ease, transform .6s cubic-bezier(.65, 0, .35, 1);
 
         &:hover,
         &.is-active {
             opacity: 1;
+        }
+
+        // the lit name steps 10px off the ruler
+        &.is-active {
+            transform: translateX(10px);
         }
     }
 
@@ -632,6 +587,18 @@
             width: 100%;
             max-width: 533px;
             margin-top: 0;
+        }
+
+        // scroll mode (main.js, ≥1200): the box keeps the cut and clips the run of cards sliding through it diagonally
+        &.is-scroll {
+            clip-path: polygon(113px 0, 100% 0, 100% 100%, 0 100%, 0 113px);
+
+            .ns-service-2-card {
+                clip-path: none;
+                opacity: 1;
+                visibility: visible;
+                transition: none;
+            }
         }
     }
 
@@ -702,13 +669,17 @@
         flex: none;
         width: 84px;
         height: 84px;
+        isolation: isolate;
 
-        &::after {
-            content: "";
+        // figma: grad-1 in hue blend over the icon, masked to the icon itself so the clear corners stay clear
+        &-tint {
             position: absolute;
             inset: 0;
             background: var(--ns-grad-1);
             mix-blend-mode: hue;
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
         }
 
         @media #{$lg} {

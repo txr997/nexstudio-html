@@ -594,10 +594,16 @@
     @media #{$xl} {
         --s: .7;
     }
+    // the 16px text floor wraps the copy to 3 lines here, so the stage gets 60px more than 940 * .58
     @media #{$lg} {
         --s: .58;
+
+        height: 605px;
     }
+    // stacked: copy first, the man under it
     @media #{$md, $xs} {
+        display: flex;
+        flex-direction: column;
         height: auto;
         padding-top: 130px;
     }
@@ -647,16 +653,22 @@
         }
     }
 
+    // the 8 photos twice over, drifting down without end; margin (not gap) keeps the two halves exactly equal
     &-gallery-track {
         display: flex;
         flex-direction: column;
-        gap: calc(8px * var(--s));
         margin-top: calc(-98px * var(--s));
+        animation: ns-hero-2-strip 40s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
     }
 
     &-gallery-item {
         flex: none;
         height: calc(288px * var(--s));
+        margin-bottom: calc(8px * var(--s));
         border-radius: 12px;
     }
 
@@ -714,6 +726,7 @@
         @media #{$md, $xs} {
             position: relative;
             left: auto;
+            order: 2;
             width: min(560px, 92%);
             margin: 50px auto 0;
         }
@@ -817,60 +830,9 @@
         }
     }
 
-    // 144 x 52 black label + the 52px orange arrow tile with its cut corner
+    // the shared .ns-pr-btn-2, 32 under the text
     &-btn {
-        display: inline-flex;
-        align-items: center;
         margin-top: 32px;
-
-        .text {
-            display: inline-flex;
-            align-items: center;
-            height: 52px;
-            padding: 0 28px;
-            background-color: var(--ns-clr-black);
-            font-family: var(--ns-font-3);
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 1;
-            color: var(--ns-clr-white);
-            transition: background-color .4s ease;
-        }
-
-        .icon {
-            display: inline-flex;
-            width: 52px;
-            height: 52px;
-
-            svg {
-                width: 100%;
-                height: 100%;
-            }
-
-            .shape {
-                fill: var(--ns-clr-pr-1);
-                transition: fill .4s ease;
-            }
-
-            path:not(.shape) {
-                transform-origin: 26px 26px;
-                transition: transform .4s ease;
-            }
-        }
-
-        &:hover {
-            .text {
-                background-color: var(--ns-clr-pr-1);
-            }
-
-            .shape {
-                fill: var(--ns-clr-black);
-            }
-
-            path:not(.shape) {
-                transform: rotate(45deg);
-            }
-        }
 
         @media #{$lg} {
             margin-top: 22px;
@@ -945,6 +907,15 @@
             display: block;
             color: var(--ns-clr-pr-1);
         }
+    }
+}
+
+@keyframes ns-hero-2-strip {
+    from {
+        transform: translateY(-50%);
+    }
+    to {
+        transform: translateY(0);
     }
 }
 

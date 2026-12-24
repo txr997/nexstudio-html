@@ -1,0 +1,421 @@
+@use '../abstracts/variables' as *;
+
+/*
+    faq-start
+*/
+
+// faq-2 — centred head; left: the contact strip over a photo with a dark form card; right: six accordion rows
+.ns-faq-2-area {
+    padding: 128px 0;
+    background-color: var(--ns-clr-bg-4);
+
+    @media #{$lg} {
+        padding: 100px 0;
+    }
+    @media #{$md} {
+        padding: 90px 0;
+    }
+    @media #{$xs} {
+        padding: 70px 0;
+    }
+}
+
+.ns-faq-2 {
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+    }
+
+    &-title {
+        max-width: 845px;
+    }
+
+    // two 694 columns, 12 apart
+    &-wrap {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+        margin-top: 52px;
+
+        @media #{$lg, $md, $xs} {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 30px;
+            margin-top: 44px;
+        }
+    }
+
+    &-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    // 96 tall white strip: avatar + name, a 1px rule, then email / instagram / phone
+    &-person {
+        display: flex;
+        align-items: center;
+        gap: 19px;
+        padding: 18px 20px;
+        border-radius: 8px;
+        background-color: var(--ns-clr-white);
+
+        @media #{$xl, $xs} {
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        &-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: none;
+        }
+
+        &-img {
+            flex: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+        }
+
+        &-name {
+            margin: 0 0 2px;
+            font-family: var(--ns-font-3);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 24px;
+            color: var(--ns-clr-black);
+        }
+
+        &-role {
+            font-family: var(--ns-font-1);
+            font-size: 14px;
+            line-height: 24px;
+            color: rgb(69 69 69 / 80%);
+        }
+
+        &-info {
+            display: flex;
+            gap: 19px;
+            margin: 0;
+            padding: 0 0 0 19px;
+            border-left: 1px solid var(--ns-clr-bd-2);
+            list-style: none;
+
+            @media #{$xl, $xs} {
+                flex-wrap: wrap;
+                gap: 12px 24px;
+                width: 100%;
+                padding: 14px 0 0;
+                border-left: 0;
+                border-top: 1px solid var(--ns-clr-bd-2);
+            }
+
+            li {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            span {
+                font-family: var(--ns-font-3);
+                font-size: 14px;
+                line-height: 20px;
+                color: var(--ns-clr-black);
+            }
+
+            a {
+                font-family: var(--ns-font-1);
+                font-size: 14px;
+                line-height: 24px;
+                white-space: nowrap;
+                color: rgb(69 69 69 / 80%);
+                transition: color .3s ease;
+
+                &:hover {
+                    color: var(--ns-clr-pr-1);
+                }
+            }
+        }
+    }
+
+    // 694 x 490 photo; the 318 x 408 form card sits 24 / 20 in
+    &-visual {
+        position: relative;
+        min-height: 490px;
+
+        @media #{$xs} {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 0;
+        }
+
+        &-img {
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+
+            @media #{$xs} {
+                position: relative;
+                inset: auto;
+                aspect-ratio: 694 / 490;
+            }
+        }
+    }
+
+    &-form {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        width: 318px;
+        margin: 20px 0 20px 24px;
+        padding: 24px 28px 24px 20px;
+        border-radius: 10px 10px 0 10px;
+        background-color: var(--ns-clr-black);
+        overflow: hidden;
+
+        @media #{$xs} {
+            width: 100%;
+            margin: 0;
+            border-radius: 10px;
+        }
+
+        &-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        &-title {
+            max-width: 247px;
+            margin: 0 0 23px;
+            font-family: var(--ns-font-3);
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 28px;
+            color: var(--ns-clr-white);
+        }
+
+        &-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        &-btn {
+            height: 40px;
+            margin-top: 12px;
+            border: 0;
+            border-radius: 4px;
+            background-color: var(--ns-clr-sd-1);
+            font-family: var(--ns-font-3);
+            font-size: 15px;
+            line-height: 24px;
+            color: var(--ns-clr-black);
+            transition: background-color .3s ease, color .3s ease;
+
+            &:hover {
+                background-color: var(--ns-clr-pr-1);
+                color: var(--ns-clr-white);
+            }
+        }
+    }
+
+    // 44 tall #111 field, a faint bottom rule, the icon at 80% and the text at 40%
+    &-field {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 44px;
+        margin: 0;
+        padding: 0 12px;
+        border-radius: 4px;
+        border-bottom: 1px solid rgb(255 255 255 / 16%);
+        background-color: var(--ns-clr-bg-2);
+        transition: border-color .3s ease;
+
+        &:focus-within {
+            border-color: var(--ns-clr-sd-1);
+        }
+
+        i {
+            flex: none;
+            font-size: 18px;
+            line-height: 1;
+            color: rgb(255 255 255 / 80%);
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            border: 0;
+            outline: 0;
+            background: none;
+            font-family: var(--ns-font-1);
+            font-size: 15px;
+            line-height: 20px;
+            color: var(--ns-clr-white);
+
+            &::placeholder {
+                color: rgb(255 255 255 / 40%);
+            }
+        }
+
+        &.is-message {
+            align-items: flex-start;
+            height: 85px;
+            padding-top: 12px;
+
+            textarea {
+                resize: none;
+            }
+        }
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    // white rows; the open one turns black with an orange glow low on its left
+    &-item {
+        position: relative;
+        border-radius: 8px;
+        background-color: var(--ns-clr-white);
+        overflow: hidden;
+        transition: background-color .5s ease;
+
+        // 186px #fb4d26 disc, blur 104, at -84 / 94
+        &::before {
+            content: "";
+            position: absolute;
+            top: 94px;
+            left: -84px;
+            width: 186px;
+            height: 186px;
+            border-radius: 50%;
+            background-color: var(--ns-clr-pr-2);
+            filter: blur(50px);
+            opacity: 0;
+            transition: opacity .5s ease;
+            pointer-events: none;
+        }
+
+        &.is-open {
+            background-color: var(--ns-clr-black);
+
+            &::before {
+                opacity: 1;
+            }
+
+            .ns-faq-2-q {
+                font-weight: 500;
+                color: var(--ns-clr-white);
+            }
+
+            .ns-faq-2-plus {
+                background-color: var(--ns-clr-pr-1);
+                color: var(--ns-clr-white);
+            }
+
+            .ns-faq-2-answer {
+                grid-template-rows: 1fr;
+            }
+        }
+    }
+
+    &-question {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        padding: 24px;
+        border: 0;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+
+        @media #{$xs} {
+            align-items: flex-start;
+            padding: 20px 16px;
+        }
+    }
+
+    &-num {
+        flex: none;
+        font-family: var(--ns-font-3);
+        font-size: 20px;
+        line-height: 28px;
+        letter-spacing: 1px;
+        color: var(--ns-clr-pr-2);
+    }
+
+    &-q {
+        font-family: var(--ns-font-3);
+        font-size: 20px;
+        line-height: 28px;
+        color: var(--ns-clr-black);
+        transition: color .5s ease;
+
+        @media #{$xs} {
+            font-size: 17px;
+            line-height: 26px;
+        }
+    }
+
+    // 28px disc, #ececec with a black + ; orange with a white + when open
+    &-plus {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 28px;
+        height: 28px;
+        margin-left: auto;
+        border-radius: 50%;
+        background-color: var(--ns-clr-bg-4);
+        font-size: 12px;
+        line-height: 1;
+        color: var(--ns-clr-black);
+        transition: background-color .5s ease, color .5s ease;
+    }
+
+    // 0fr -> 1fr opens it to its own height
+    &-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .5s cubic-bezier(.65, 0, .35, 1);
+
+        > div {
+            overflow: hidden;
+        }
+
+        p {
+            position: relative;
+            margin: -2px 0 0;
+            padding: 0 48px 24px 62px;
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            line-height: 28px;
+            color: rgb(255 255 255 / 80%);
+
+            @media #{$xs} {
+                padding: 0 16px 20px;
+            }
+        }
+    }
+}
+
+/*
+    faq-end
+*/

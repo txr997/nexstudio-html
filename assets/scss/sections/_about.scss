@@ -392,6 +392,540 @@
     }
 }
 
+// about-2 — subtitle beside the big title; chamfered photo left, copy + pill-cut photo + 3 stat cards right
+.ns-about-2-area {
+    position: relative;
+    padding: 128px 0;
+    background-color: var(--ns-clr-bg-4);
+    overflow: hidden;
+
+    @media #{$lg} {
+        padding: 100px 0;
+    }
+    @media #{$md} {
+        padding: 90px 0;
+    }
+    @media #{$xs} {
+        padding: 70px 0;
+    }
+}
+
+.ns-about-2 {
+
+    // 2068 x 22 ruler on the bottom edge
+    &-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 22px;
+        overflow: hidden;
+        pointer-events: none;
+
+        &-track {
+            display: flex;
+            width: max-content;
+            animation: ns-about-2-line 40s linear infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        &-img {
+            flex: none;
+            width: 2068px;
+            height: 22px;
+        }
+    }
+
+    &-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+
+        @media #{$lg, $md, $xs} {
+            flex-direction: column;
+        }
+    }
+
+    &-title {
+        max-width: 965px;
+        font-weight: 500;
+
+        .is-fade {
+            color: rgb(0 0 0 / 28%);
+        }
+
+        @media #{$xl} {
+            max-width: 820px;
+        }
+    }
+
+    // the photo pokes 59px out of the container on the left
+    &-wrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: 539px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 56px;
+        margin: 60px 0 0 -59px;
+
+        @media #{$xxl} {
+            grid-template-columns: 480px minmax(0, 1fr);
+            column-gap: 44px;
+            margin-left: -30px;
+        }
+        @media #{$xl} {
+            grid-template-columns: 420px minmax(0, 1fr);
+            column-gap: 40px;
+            margin-left: 0;
+        }
+        @media #{$lg} {
+            grid-template-columns: 380px minmax(0, 1fr);
+            column-gap: 30px;
+            margin-left: 0;
+        }
+        @media #{$md} {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 30px;
+            margin: 44px 0 0;
+        }
+        @media #{$xs} {
+            grid-template-columns: minmax(0, 1fr);
+            margin: 40px 0 0;
+        }
+    }
+
+    // 317 x 318, 100 left / 58 above the photo
+    &-globe {
+        position: absolute;
+        top: -58px;
+        left: -100px;
+        width: 317px;
+        height: 318px;
+        pointer-events: none;
+
+        @media #{$xl, $lg, $md} {
+            top: -50px;
+            left: -60px;
+            width: 240px;
+            height: 241px;
+        }
+        @media #{$xs} {
+            top: -30px;
+            left: -30px;
+            width: 180px;
+            height: 181px;
+        }
+    }
+
+    // 539 x 663, the top-left corner cut at 100px
+    &-img {
+        position: relative;
+        z-index: 1;
+        grid-row: span 2;
+        aspect-ratio: 539 / 663;
+        border-radius: 20px;
+        clip-path: polygon(100px 0, 100% 0, 100% 100%, 0 100%, 0 100px);
+
+        // the photo stretches to the copy column's height
+        @media #{$xl} {
+            aspect-ratio: auto;
+            clip-path: polygon(80px 0, 100% 0, 100% 100%, 0 100%, 0 80px);
+        }
+        @media #{$lg, $md} {
+            grid-row: auto;
+            aspect-ratio: auto;
+            clip-path: polygon(80px 0, 100% 0, 100% 100%, 0 100%, 0 80px);
+        }
+        @media #{$xs} {
+            grid-row: auto;
+        }
+        @media #{$xs} {
+            clip-path: polygon(70px 0, 100% 0, 100% 100%, 0 100%, 0 70px);
+        }
+    }
+
+    &-content {
+        position: relative;
+        grid-column: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        @media #{$lg, $md, $xs} {
+            gap: 30px;
+        }
+        @media #{$xs} {
+            grid-column: auto;
+            margin-top: 30px;
+        }
+    }
+
+    &-main {
+        width: 420px;
+        max-width: 100%;
+
+        @media #{$xxl} {
+            width: 400px;
+        }
+        @media #{$xl} {
+            width: 340px;
+        }
+        @media #{$lg, $md, $xs} {
+            width: auto;
+        }
+    }
+
+    &-text {
+        margin: 0;
+        font-family: var(--ns-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--ns-clr-p-2);
+
+        @media #{$xl, $lg, $md, $xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // the shared .ns-pr-btn-2 on an orange label, black tile
+    &-btn {
+        --btn-text-bg: var(--ns-clr-pr-2);
+        --btn-tile: var(--ns-clr-black);
+        --btn-arrow: var(--ns-clr-white);
+        --btn-radius: 5px 0 0 5px;
+
+        margin-top: 40px;
+
+        @media #{$xl, $lg, $md, $xs} {
+            margin-top: 30px;
+        }
+    }
+
+    // 385 x 367: three slanted pills (figma union) mask the photo
+    &-pills {
+        position: absolute;
+        top: -53px;
+        right: 0;
+        width: 385px;
+        aspect-ratio: 385 / 367;
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 386 367'%3E%3Cpath d='M300.066 168.751C320.584 149.761 352.611 150.998 371.602 171.515C390.592 192.032 389.354 224.059 368.837 243.05L249.679 353.344C229.162 372.334 197.134 371.096 178.144 350.579C159.153 330.062 160.39 298.036 180.907 279.045L300.066 168.751ZM295.074 17.8965C315.591 -1.09407 347.619 0.143085 366.609 20.6602C385.6 41.1773 384.362 73.2048 363.845 92.1953L104.501 332.244C83.9839 351.235 51.9565 349.997 32.9658 329.48C13.9752 308.963 15.2125 276.936 35.7295 257.945L295.074 17.8965ZM135.395 13.4717C155.912 -5.51889 187.939 -4.28172 206.93 16.2354C225.92 36.7525 224.682 68.7799 204.165 87.7705L85.0068 198.063C64.4898 217.054 32.4623 215.817 13.4717 195.3C-5.51895 174.783 -4.28172 142.755 16.2354 123.765L135.395 13.4717Z'/%3E%3C/svg%3E");
+        mask-size: 100% 100%;
+        mask-repeat: no-repeat;
+
+        @media #{$xxl} {
+            top: -40px;
+            width: 340px;
+        }
+        @media #{$xl} {
+            top: 0;
+            width: 270px;
+        }
+        @media #{$lg, $md, $xs} {
+            position: relative;
+            top: auto;
+            align-self: flex-end;
+            width: 260px;
+        }
+        @media #{$xs} {
+            align-self: center;
+            width: 100%;
+            max-width: 385px;
+        }
+    }
+
+    // 3 x 280 x 277 cards on the column's bottom edge
+    &-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-column: 2;
+        align-self: end;
+        gap: 12px;
+        margin-top: 40px;
+
+        // under both columns once the copy column gets narrow
+        @media #{$lg, $md} {
+            grid-column: 1 / -1;
+            margin-top: 30px;
+        }
+        @media #{$xs} {
+            grid-column: auto;
+            grid-template-columns: minmax(0, 1fr);
+            margin-top: 30px;
+        }
+    }
+
+    // a 6px radius, the top-left corner cut at 42px
+    &-card {
+        position: relative;
+        height: 277px;
+        border-radius: 6px;
+        clip-path: polygon(42px 0, 100% 0, 100% 100%, 0 100%, 0 42px);
+        overflow: hidden;
+
+        &.is-team {
+            background-color: var(--ns-clr-white);
+        }
+
+        &.is-dark {
+            background-color: var(--ns-clr-black);
+
+            // 108px black fade under the copy
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 108px;
+                background: linear-gradient(180deg, transparent 0%, var(--ns-clr-black) 100%);
+            }
+
+            .ns-about-2-num,
+            .ns-about-2-label {
+                color: var(--ns-clr-white);
+            }
+
+            // the badge ring blends into the black card
+            .ns-about-2-num-plus rect {
+                stroke: var(--ns-clr-black);
+            }
+
+            .ns-about-2-card-body {
+                top: 28px;
+                bottom: auto;
+                gap: 0;
+            }
+        }
+
+        @media #{$xl} {
+            height: 250px;
+        }
+        @media #{$lg, $md, $xs} {
+            height: 260px;
+        }
+
+        &-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        // two avatar rows on an 18.5deg slant, centred 140 / 61 in the card; greyed like figma's luminosity blend
+        &-team {
+            position: absolute;
+            top: -2px;
+            left: -160px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 600px;
+            filter: grayscale(1);
+            transform: rotate(18.5deg);
+
+            @media #{$lg, $md, $xs} {
+                left: -140px;
+            }
+        }
+
+        &-row {
+            overflow: hidden;
+        }
+
+        // 8 avatars x 66 = 528; the track is that set twice, so -50% loops seamlessly
+        &-track {
+            display: flex;
+            width: max-content;
+            animation: ns-about-2-avatars 18s linear infinite;
+
+            .is-2 & {
+                animation-direction: reverse;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        &-avatar {
+            flex: none;
+            width: 60px;
+            height: 60px;
+            margin-right: 6px;
+            border-radius: 50%;
+        }
+
+        &-body {
+            position: absolute;
+            left: 28px;
+            bottom: 28px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+
+            @media #{$xl} {
+                left: 22px;
+                bottom: 22px;
+                gap: 10px;
+            }
+        }
+
+        &-text {
+            margin: 0;
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            line-height: 24px;
+
+            .is-dark & {
+                position: absolute;
+                left: 28px;
+                right: 22px;
+                bottom: 28px;
+                z-index: 2;
+                max-width: 230px;
+                color: rgb(255 255 255 / 80%);
+
+                @media #{$xl} {
+                    left: 22px;
+                    bottom: 22px;
+                    font-size: 15px;
+                    line-height: 22px;
+                }
+            }
+
+            .is-glass & {
+                max-width: 214px;
+                margin-left: auto;
+                line-height: 22px;
+                text-align: right;
+                color: rgb(69 69 69 / 80%);
+
+                @media #{$xl} {
+                    font-size: 15px;
+                    line-height: 20px;
+                }
+            }
+        }
+
+        // the white plate 13px inside the glass photo, its corner cut at 38px
+        &-inner {
+            position: absolute;
+            inset: 13px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 20px 15px 16px;
+            border-radius: 6px;
+            background-color: var(--ns-clr-white);
+            clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%, 0 38px);
+
+            @media #{$xl} {
+                padding: 16px 16px 14px 14px;
+            }
+        }
+
+        &-foot {
+            display: flex;
+            align-items: flex-end;
+            gap: 18px;
+
+            @media #{$xl} {
+                gap: 12px;
+            }
+
+            > div:last-child {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        &-thumb {
+            flex: none;
+            width: 80px;
+            height: 106px;
+            border-radius: 6px;
+
+            @media #{$xl} {
+                width: 60px;
+                height: 80px;
+            }
+        }
+    }
+
+    // Funnel 64/60 with the orange plus badge tucked on its top-right
+    &-num {
+        display: inline-flex;
+        align-items: flex-start;
+        margin: 0;
+        font-family: var(--ns-font-3);
+        font-size: 64px;
+        font-weight: 400;
+        line-height: 60px;
+        color: var(--ns-clr-black);
+
+        @media #{$xl} {
+            font-size: 52px;
+            line-height: 50px;
+        }
+        @media #{$md} {
+            font-size: 52px;
+            line-height: 50px;
+        }
+
+        // the 28px figma badge: x 58 on the 74-wide number, 10 down
+        &-plus {
+            flex: none;
+            width: 28px;
+            height: 28px;
+            margin: 10px 0 0 -16px;
+
+            svg {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+
+            @media #{$xl, $md} {
+                margin-top: 6px;
+                margin-left: -12px;
+            }
+        }
+    }
+
+    &-label {
+        font-family: var(--ns-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--ns-clr-p-2);
+
+        .is-glass & {
+            font-size: 16px;
+            line-height: 20px;
+        }
+
+        @media #{$xl, $md} {
+            font-size: 16px;
+            line-height: 24px;
+        }
+    }
+}
+
+@keyframes ns-about-2-line {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes ns-about-2-avatars {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
 /*
     about-end
 */

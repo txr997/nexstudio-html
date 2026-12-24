@@ -1,0 +1,211 @@
+@use 'sass:list';
+@use '../abstracts/variables' as *;
+
+/*
+    cta-start
+*/
+
+// cta-2 — 920 tall black stage: glow video, the running title, a stack of 380 cards; below 1200 static, the cards scattered round the title
+.ns-cta-2-area {
+    --card: min(380px, 42vh);
+
+    position: relative;
+    background-color: var(--ns-clr-black);
+
+    @media #{$xxl} {
+        --card: min(320px, 42vh);
+    }
+    @media #{$xl} {
+        --card: min(280px, 42vh);
+    }
+    @media #{$lg} {
+        --card: 260px;
+    }
+    @media #{$md} {
+        --card: 210px;
+    }
+    @media #{$xs} {
+        --card: 190px;
+    }
+}
+
+.ns-cta-2 {
+
+    // scroll mode (main.js, 1200+): 300vh of scroll for the scatter and its hold
+    &-wrap {
+        .is-scroll & {
+            height: 400vh;
+        }
+    }
+
+    &-stage {
+        position: relative;
+        height: 920px;
+        overflow: hidden;
+
+        @media (max-width: 1199px) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 800px;
+            padding: 0 16px;
+        }
+        @media #{$md} {
+            height: 760px;
+        }
+        @media #{$xs} {
+            height: 760px;
+        }
+
+        .is-scroll & {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            height: 100svh;
+        }
+    }
+
+    &-bg {
+        position: absolute;
+        inset: 0;
+
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    // Funnel 600 172, white, behind the cards
+    &-title {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        margin: 0;
+        font-family: var(--ns-font-3);
+        font-size: 172px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        transform: translateY(-50%);
+
+        @media #{$xxl} {
+            font-size: 140px;
+        }
+        @media #{$xl} {
+            font-size: 120px;
+        }
+        @media (max-width: 1199px) {
+            position: relative;
+            top: auto;
+            max-width: 900px;
+            font-size: 84px;
+            line-height: 1.1;
+            text-align: center;
+            white-space: normal;
+            transform: none;
+        }
+        @media #{$md} {
+            font-size: 68px;
+        }
+        @media #{$xs} {
+            font-size: 42px;
+        }
+    }
+
+    // the title set twice; -50% loops it seamlessly
+    &-track {
+        display: flex;
+        width: max-content;
+        color: var(--ns-clr-white);
+        animation: ns-cta-2 32s linear infinite;
+
+        span {
+            padding-right: .5em;
+        }
+
+        &:hover {
+            color: var(--ns-clr-white);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+
+        @media (max-width: 1199px) {
+            display: block;
+            width: auto;
+            animation: none;
+
+            span {
+                padding-right: 0;
+
+                &:last-child {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    // click-through, so the title link stays reachable
+    &-cards {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    &-card {
+        position: absolute;
+        top: calc(50% - var(--card) / 2);
+        left: calc(50% - var(--card) / 2);
+        width: var(--card);
+        height: var(--card);
+        border-radius: 8px;
+        will-change: transform;
+
+        // figma's fanned stack, first on top (main.js reads these angles)
+        $angles: 0, 2, -3, -4, 6, -8, 10, -11;
+
+        // below 1200, where each card lies: centre x, y, scale of --card, angle
+        $wide: (73.3% 79% .8 7.5deg), (60.6% 20% .62 -5deg), (18.5% 79% .74 12deg), (85.6% 15% .5 23deg),
+            (9.5% 20% .56 -18deg), (32.8% 13% .44 11deg), (46.4% 85% .5 -19deg), (92.2% 87% .43 -13deg);
+        $narrow: (73% 73% .58 7.5deg), (64% 27% .55 -5deg), (25% 74% .56 12deg), (83% 11% .45 23deg),
+            (17% 24% .5 -18deg), (42% 10% .45 11deg), (42% 90% .46 -19deg), (84% 90% .42 -13deg);
+
+        @each $angle in $angles {
+            $i: list.index($angles, $angle);
+            $w: list.nth($wide, $i);
+            $n: list.nth($narrow, $i);
+
+            &:nth-child(#{$i}) {
+                z-index: #{9 - $i};
+                transform: rotate(#{$angle}deg);
+
+                @media (max-width: 1199px) {
+                    top: list.nth($w, 2);
+                    left: list.nth($w, 1);
+                    width: calc(var(--card) * #{list.nth($w, 3)});
+                    height: calc(var(--card) * #{list.nth($w, 3)});
+                    transform: translate(-50%, -50%) rotate(list.nth($w, 4));
+                }
+                @media #{$xs} {
+                    top: list.nth($n, 2);
+                    left: list.nth($n, 1);
+                    width: calc(var(--card) * #{list.nth($n, 3)});
+                    height: calc(var(--card) * #{list.nth($n, 3)});
+                    transform: translate(-50%, -50%) rotate(list.nth($n, 4));
+                }
+            }
+        }
+    }
+}
+
+@keyframes ns-cta-2 {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/*
+    cta-end
+*/

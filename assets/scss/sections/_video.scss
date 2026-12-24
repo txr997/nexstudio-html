@@ -1,0 +1,198 @@
+@use '../abstracts/variables' as *;
+
+/*
+    video-start
+*/
+
+// video-2 — "Let's build [photo] together"; static: the words over a 1880 x 920 photo, 20 from the edges
+.ns-video-2-area {
+    position: relative;
+    padding: 0 20px 20px;
+    background-color: var(--ns-clr-bg-4);
+
+    @media #{$xs} {
+        padding: 0 12px 12px;
+    }
+
+    // scroll mode (main.js, 1200+): the stage drops its padding and pins inside the tall wrap
+    &.is-scroll {
+        padding: 0;
+    }
+}
+
+.ns-video-2 {
+
+    &-wrap {
+        position: relative;
+
+        .is-scroll & {
+            height: 260vh;
+        }
+    }
+
+    &-stage {
+        .is-scroll & {
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+    }
+
+    // static: the two words share a row above the photo
+    &-box {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 16px;
+
+        // scroll: 480 x 235 to start (main.js grows it); the words hang off its sides
+        .is-scroll & {
+            position: relative;
+            display: block;
+            width: 480px;
+            height: 235px;
+        }
+    }
+
+    // Funnel bold 52, uppercase
+    &-word {
+        margin: 0;
+        font-family: var(--ns-font-3);
+        font-size: 52px;
+        font-weight: 700;
+        line-height: 1;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--ns-clr-black);
+
+        .is-scroll & {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+
+            &.is-left {
+                right: calc(100% + 16px);
+            }
+
+            &.is-right {
+                left: calc(100% + 16px);
+            }
+        }
+
+        @media #{$lg} {
+            font-size: 46px;
+        }
+        @media #{$md} {
+            font-size: 40px;
+        }
+        @media #{$xs} {
+            font-size: 28px;
+        }
+    }
+
+    &-media {
+        position: relative;
+        flex-basis: 100%;
+        margin-top: 30px;
+        aspect-ratio: 1880 / 920;
+        border-radius: 20px;
+
+        .is-scroll & {
+            position: absolute;
+            inset: 0;
+            margin: 0;
+            aspect-ratio: auto;
+        }
+
+        @media #{$xs} {
+            margin-top: 24px;
+            aspect-ratio: 4 / 5;
+            border-radius: 14px;
+        }
+    }
+
+    // 240 white disc, 10px inner shadow, the text ring spinning slowly round a 100px glowing core
+    &-btn {
+        --size: 240px;
+
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background-color: var(--ns-clr-white);
+        box-shadow: inset 0 0 10px #000000;
+        transform: translate(-50%, -50%);
+
+        @media #{$md} {
+            --size: 190px;
+        }
+        @media #{$xs} {
+            --size: 150px;
+        }
+
+        &-ring {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            animation: ns-video-2-ring 18s linear infinite;
+
+            text {
+                font-family: var(--ns-font-1);
+                font-size: 18px;
+                font-weight: 500;
+                fill: var(--ns-clr-black);
+            }
+
+            .is-star {
+                fill: var(--ns-clr-pr-1);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        // a yellow glow over the top, orange under the bottom (figma: two 83 x 55 ellipses, blur 54)
+        &-core {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 41.67%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background:
+                radial-gradient(60% 45% at 50% 0%, rgb(255 221 94 / 75%) 0%, transparent 100%),
+                radial-gradient(60% 45% at 50% 100%, rgb(251 77 38 / 75%) 0%, transparent 100%),
+                var(--ns-clr-black);
+            transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+
+            svg {
+                display: block;
+                width: 44%;
+                height: 44%;
+            }
+        }
+
+        &:hover &-core {
+            transform: scale(1.1);
+        }
+    }
+}
+
+@keyframes ns-video-2-ring {
+    to { transform: rotate(360deg); }
+}
+
+/*
+    video-end
+*/

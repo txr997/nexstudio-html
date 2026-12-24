@@ -20,6 +20,7 @@ const lenis = new Lenis({
 });
 
 // one clock for lenis + gsap so ScrollTrigger scenes move in step with the scroll
+window.nsLenis = lenis; // main.js scrolls to a step with it (service-2 names)
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add((time) => lenis.raf(time * 1000));
 gsap.ticker.lagSmoothing(0);

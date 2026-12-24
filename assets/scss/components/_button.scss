@@ -111,83 +111,98 @@
     }
 }
 
-// home 2 button: an orange 52px block + a 52px arrow box; on hover the text side turns black
+// home 2 button: a 52px label + a 52px cut-corner arrow tile; hover: the label rolls up, the arrow swaps out top-right,
+// the tile spins a turn (main.js). Sections recolour it through the --btn-* vars on their own class
 .ns-pr-btn-2 {
+    --btn-text-bg: var(--ns-clr-black);
+    --btn-text-clr: var(--ns-clr-white);
+    --btn-tile: var(--ns-clr-pr-1);
+    --btn-arrow: var(--ns-clr-white);
+    --btn-radius: 0;
+    --btn-ease: cubic-bezier(.22, 1, .36, 1);
+
     display: inline-flex;
-    align-items: stretch;
-    height: 52px;
-    font-family: var(--ns-font-3);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 24px;
-    color: var(--ns-clr-white);
+    align-items: center;
     white-space: nowrap;
 
     .text {
         display: inline-flex;
         align-items: center;
+        height: 52px;
         padding: 0 28px;
-        background: var(--ns-clr-black);
-        transition: var(--ns-cube-1);
+        border-radius: var(--btn-radius);
+        background-color: var(--btn-text-bg);
+        font-family: var(--ns-font-3);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1;
+        color: var(--btn-text-clr);
+    }
+
+    .text-roll {
+        display: block;
+        height: 1em;
+        overflow: hidden;
+
+        span {
+            display: block;
+            transition: transform .8s var(--btn-ease);
+        }
     }
 
     .icon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        position: relative;
+        display: grid;
+        place-items: center;
         flex: none;
         width: 52px;
-        background: var(--ns-clr-pr-2);
-        overflow: hidden;
-        transition: var(--ns-cube-1);
+        height: 52px;
+    }
 
-        i,
+    .icon-bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: var(--btn-tile);
+    }
+
+    .icon-arrows {
+        position: relative;
+        width: 20px;
+        height: 20px;
+        overflow: hidden;
+        color: var(--btn-arrow);
+    }
+
+    .icon-arrow {
+        position: absolute;
+        inset: 0;
+        transition: transform .8s var(--btn-ease);
+
         svg {
-            font-size: 18px;
-            width: 24px;
-            height: 24px;
+            display: block;
+            width: 100%;
+            height: 100%;
             fill: currentColor;
-            transition: var(--ns-cube-1);
+        }
+
+        &.is-2 {
+            transform: translate(-20px, 20px);
         }
     }
 
     &:hover {
-        color: var(--ns-clr-white);
-
-        .text {
-            background: var(--ns-clr-pr-2);
+        .text-roll span {
+            transform: translateY(-100%);
         }
 
-        .icon {
-            background: var(--ns-clr-black);
-
-            i,
-            svg {
-                transform: rotate(45deg);
-            }
-        }
-    }
-
-    // the orange text block of the service and light sections
-    &:is(.is-pr) {
-        .text {
-            background: var(--ns-clr-pr-2);
+        .icon-arrow.is-1 {
+            transform: translate(20px, -20px);
         }
 
-        .icon {
-            background: var(--ns-clr-white);
-            color: var(--ns-clr-pr-2);
-        }
-
-        &:hover {
-            .text {
-                background: var(--ns-clr-black);
-            }
-
-            .icon {
-                background: var(--ns-clr-pr-2);
-                color: var(--ns-clr-white);
-            }
+        .icon-arrow.is-2 {
+            transform: translate(0, 0);
         }
     }
 }

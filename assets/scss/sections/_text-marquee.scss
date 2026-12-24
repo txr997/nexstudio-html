@@ -1,0 +1,138 @@
+@use '../abstracts/variables' as *;
+
+/*
+    text-marquee-start
+*/
+
+// text-marquee-2 — 304 tall on #ececec, riding 72 into the faq's and 87 into the blog's padding like figma; click-through
+.ns-text-marquee-2-area {
+    --band-h: 104px;
+
+    position: relative;
+    z-index: 2;
+    height: 304px;
+    margin: -72px 0 -87px;
+    background-color: var(--ns-clr-bg-4);
+    overflow: hidden;
+    pointer-events: none;
+
+    @media #{$lg} {
+        --band-h: 90px;
+
+        height: 270px;
+        margin: -60px 0 -70px;
+    }
+    @media #{$md} {
+        --band-h: 76px;
+
+        height: 230px;
+        margin: -50px 0 -60px;
+    }
+    @media #{$xs} {
+        --band-h: 56px;
+
+        height: 170px;
+        margin: -36px 0 -44px;
+    }
+}
+
+.ns-text-marquee-2 {
+
+    &-wrap {
+        position: relative;
+        height: 100%;
+    }
+
+    // 2698 wide at 1920 (140%), turned 4deg each way about the middle
+    &-band {
+        position: absolute;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        width: 140%;
+        height: var(--band-h);
+        overflow: hidden;
+
+        &.is-black {
+            top: 46%;
+            background-color: var(--ns-clr-black);
+            transform: translate(-50%, -50%) rotate(4deg);
+        }
+
+        &.is-orange {
+            top: 52%;
+            background-color: var(--ns-clr-pr-2);
+            transform: translate(-50%, -50%) rotate(-4deg);
+        }
+    }
+
+    // the word set twice; -50% loops it seamlessly
+    &-track {
+        display: flex;
+        width: max-content;
+        animation: ns-text-marquee-2 40s linear infinite;
+
+        .is-black & {
+            animation-direction: reverse;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    // Funnel 500 40 / -2, a 25px sparkle after each word, 16 apart
+    &-set {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding-right: 16px;
+
+        span {
+            font-family: var(--ns-font-3);
+            font-size: 40px;
+            font-weight: 500;
+            line-height: 1;
+            letter-spacing: -2px;
+            white-space: nowrap;
+            color: var(--ns-clr-white);
+
+            @media #{$lg} {
+                font-size: 34px;
+            }
+            @media #{$md} {
+                font-size: 28px;
+                letter-spacing: -1px;
+            }
+            @media #{$xs} {
+                font-size: 20px;
+                letter-spacing: -.5px;
+            }
+        }
+
+        svg {
+            flex: none;
+            width: 25px;
+            height: 25px;
+            fill: var(--ns-clr-white);
+
+            @media #{$md} {
+                width: 20px;
+                height: 20px;
+            }
+            @media #{$xs} {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    }
+}
+
+@keyframes ns-text-marquee-2 {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/*
+    text-marquee-end
+*/
