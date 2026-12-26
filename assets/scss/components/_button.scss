@@ -365,6 +365,58 @@
     }
 }
 
+// home 3 button: 52 tall, #fd3f00, 8 radius, a 44 white icon tile 4 in, Big Shoulders 700 18 caps; hover darkens it and
+// turns the icon. Sections recolour it through --b3-bg / --b3-tile / --b3-clr on their own class
+.ns-pr-btn-3 {
+    --b3-bg: var(--ns-clr-pr-1);
+    --b3-bg-hover: var(--ns-clr-black);
+    --b3-tile: var(--ns-clr-white);
+    --b3-icon: var(--ns-clr-black);
+    --b3-clr: var(--ns-clr-white);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding: 4px 20px 4px 4px;
+    border-radius: 8px;
+    background-color: var(--b3-bg);
+    font-family: var(--ns-font-2);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--b3-clr);
+    transition: background-color .4s ease, color .4s ease;
+
+    .icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        background-color: var(--b3-tile);
+        transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+
+        svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--b3-icon);
+        }
+    }
+
+    &:hover {
+        background-color: var(--b3-bg-hover);
+        color: var(--b3-clr);
+
+        .icon {
+            transform: rotate(45deg);
+        }
+    }
+}
+
 /*
     button-end
 */

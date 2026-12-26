@@ -370,6 +370,287 @@
     }
 }
 
+// header-3 — a 1225 x 68 white bar 20 down, its right edge 41 in (clear of the hero figure); an orange glow on its top edge
+.ns-header-3-area {
+    position: absolute;
+    top: 20px;
+    right: max(20px, calc(50% - 919px));
+    z-index: 9;
+    width: min(1225px, calc(100% - 40px));
+    transition: transform .5s cubic-bezier(.18, .82, .41, 1);
+
+    @media #{$xxxl, $xxl} {
+        width: min(1080px, calc(100% - 40px));
+    }
+    @media #{$lg, $md, $xs} {
+        right: 15px;
+        width: calc(100% - 30px);
+    }
+
+    // sticky (main-common.js): parked above the screen, comes down when scrolling up
+    &.wa_sticky {
+        position: fixed;
+        top: 12px;
+        transform: translateY(calc(-100% - 20px));
+    }
+
+    &.wa_sticky_show {
+        transform: translateY(0);
+    }
+}
+
+.ns-header-3 {
+
+    &-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        height: 68px;
+        padding: 10px 10px 10px 20px;
+
+        @media #{$xs} {
+            gap: 12px;
+            height: 60px;
+            padding: 8px 8px 8px 14px;
+        }
+        border-bottom: 1px solid rgb(251 77 38 / 40%);
+        border-radius: 10px;
+        background-color: var(--ns-clr-white);
+
+        // figma: a bar-wide 22px #fb4d26 ellipse 20 above it, blur 34, at 50%; clipped to the bar (it only tints its top),
+        // over the white and under the content
+        &::before {
+            content: "";
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            height: 22px;
+            border-radius: 50%;
+            background-color: var(--ns-clr-pr-2);
+            filter: blur(14px);
+            opacity: .5;
+            clip-path: inset(20px 0 -46px 0 round 10px 10px 0 0);
+            pointer-events: none;
+        }
+
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    &-logo {
+        display: block;
+        flex: none;
+        width: 157px;
+        height: 40px;
+
+        @media #{$xs} {
+            width: 126px;
+            height: 32px;
+        }
+    }
+
+    // the links 60 apart, 61 after the logo
+    &-nav {
+        flex: 1;
+        margin-left: 31px;
+
+        > ul {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+
+            @media #{$xxxl, $xxl} {
+                gap: 40px;
+            }
+            @media #{$xl} {
+                gap: 28px;
+            }
+
+            > li {
+                position: relative;
+                display: flex;
+                align-items: center;
+                height: 48px;
+
+                > a {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 2px;
+                    font-family: var(--ns-font-1);
+                    font-size: 16px;
+                    line-height: 1;
+                    letter-spacing: -.3px;
+                    white-space: nowrap;
+                    color: var(--ns-clr-black);
+                    transition: color .3s ease;
+
+                    svg {
+                        width: 13px;
+                        height: 13px;
+                        transition: transform .3s ease;
+                    }
+                }
+
+                &.is-active > a {
+                    font-size: 18px;
+                    font-weight: 500;
+                }
+
+                &:hover > a {
+                    color: var(--ns-clr-pr-2);
+
+                    svg {
+                        transform: rotate(180deg);
+                    }
+                }
+
+                &:hover > .ns-header-3-submenu {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        @media #{$lg, $md, $xs} {
+            display: none;
+        }
+    }
+
+    &-submenu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: -16px;
+        z-index: 2;
+        min-width: 210px;
+        padding: 10px;
+        border-radius: 12px;
+        background-color: var(--ns-clr-white);
+        box-shadow: 0 16px 32px rgb(0 0 0 / 12%);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: opacity .3s ease, transform .3s ease, visibility .3s;
+
+        // bridges the 10px gap so the hover holds
+        &::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 100%;
+            height: 12px;
+        }
+
+        a {
+            display: block;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-family: var(--ns-font-1);
+            font-size: 15px;
+            line-height: 1.3;
+            color: rgb(0 0 0 / 80%);
+            transition: color .3s ease, background-color .3s ease;
+
+            &:hover {
+                background-color: var(--ns-clr-bg-4);
+                color: var(--ns-clr-pr-2);
+            }
+        }
+    }
+
+    // the black 48-tall button with its white icon tile, over the left end of the #ececec menu tab
+    &-actions {
+        display: flex;
+        align-items: center;
+        flex: none;
+    }
+
+    &-quote {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 4px 16px 4px 4px;
+        border-radius: 10px;
+        background-color: var(--ns-clr-black);
+        font-family: var(--ns-font-2);
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--ns-clr-white);
+        transition: background-color .4s ease;
+
+        &-icon {
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background-color: var(--ns-clr-white);
+            transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+
+            svg {
+                width: 100%;
+                height: 100%;
+                fill: var(--ns-clr-black);
+            }
+        }
+
+        &:hover {
+            background-color: var(--ns-clr-pr-2);
+            color: var(--ns-clr-white);
+
+            .ns-header-3-quote-icon {
+                transform: rotate(45deg);
+            }
+        }
+
+        @media #{$xs} {
+            span:last-child {
+                display: none;
+            }
+
+            padding-right: 4px;
+        }
+    }
+
+    // 68 x 48, right corners 8; 20px of it sits under the button
+    &-toggle {
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 48px;
+        margin-left: -20px;
+        padding: 0 0 0 20px;
+        border: 0;
+        border-radius: 0 8px 8px 0;
+        background-color: var(--ns-clr-bg-4);
+        color: var(--ns-clr-black);
+        cursor: pointer;
+        transition: color .3s ease;
+
+        // three 20-wide lines, the middle one 14 and flush right
+        svg {
+            width: 20px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        &:hover {
+            color: var(--ns-clr-pr-2);
+        }
+    }
+}
+
 /*
     header-end
 */

@@ -623,11 +623,15 @@
             aspect-ratio: 1;
         }
 
+        // main.js wipes the next one up; the last one (is-prev) stays shown under it until the wipe ends
         &-item {
             position: absolute;
             inset: 0;
-            clip-path: inset(0 0 100% 0);
-            transition: clip-path .9s cubic-bezier(.65, 0, .35, 1);
+            clip-path: inset(100% 0 0 0);
+
+            &.is-prev {
+                clip-path: inset(0 0 0 0);
+            }
 
             &.is-active {
                 z-index: 1;
@@ -683,18 +687,14 @@
         display: grid;
     }
 
+    // main.js brings the quote in word by word and fades the last one out
     &-slide {
         grid-area: 1 / 1;
-        opacity: 0;
         visibility: hidden;
-        transform: translateY(16px);
-        transition: opacity .5s ease, transform .7s cubic-bezier(.22, 1, .36, 1), visibility .5s;
 
-        &.is-active {
-            opacity: 1;
+        &.is-active,
+        &.is-prev {
             visibility: visible;
-            transform: none;
-            transition-delay: .2s;
         }
     }
 

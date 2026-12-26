@@ -1,0 +1,142 @@
+@use '../abstracts/variables' as *;
+
+/*
+    breadcrumb-start
+*/
+
+// breadcrumb-1 — inner pages: a dark band that clears the header, a soft orange glow, subtitle, title and the trail;
+// the hero ruler on its foot
+.ns-breadcrumb-1-area {
+    position: relative;
+    padding: 230px 0 120px;
+    background-color: var(--ns-clr-bg-1);
+    overflow: hidden;
+
+    @media #{$lg} {
+        padding: 200px 0 100px;
+    }
+    @media #{$md} {
+        padding: 180px 0 90px;
+    }
+    @media #{$xs} {
+        padding: 150px 0 70px;
+    }
+}
+
+.ns-breadcrumb-1 {
+
+    // a wide ember glow rising from the foot
+    &-glow {
+        position: absolute;
+        left: 50%;
+        bottom: -260px;
+        width: 1300px;
+        height: 420px;
+        border-radius: 50%;
+        background: var(--ns-grad-1);
+        filter: blur(140px);
+        opacity: .45;
+        transform: translateX(-50%);
+        pointer-events: none;
+
+        @media #{$md, $xs} {
+            width: 700px;
+            height: 260px;
+            bottom: -170px;
+        }
+    }
+
+    &-wrap {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+    }
+
+    &-title {
+        margin: 0;
+        font-family: var(--ns-font-2);
+        font-size: 120px;
+        font-weight: 800;
+        line-height: .95;
+        text-transform: uppercase;
+        color: var(--ns-clr-white);
+
+        @media #{$xl} {
+            font-size: 100px;
+        }
+        @media #{$lg} {
+            font-size: 88px;
+        }
+        @media #{$md} {
+            font-size: 72px;
+        }
+        @media #{$xs} {
+            font-size: 52px;
+        }
+    }
+
+    // Home  ✦  404
+    &-trail {
+        margin-top: 8px;
+
+        ol {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 22px;
+            border: 1px solid rgb(255 255 255 / 12%);
+            border-radius: 100px;
+            background-color: rgb(255 255 255 / 4%);
+            backdrop-filter: blur(8px);
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 24px;
+            color: var(--ns-clr-pr-1);
+
+            & + li::before {
+                content: "";
+                width: 8px;
+                height: 8px;
+                background-color: rgb(255 255 255 / 40%);
+                clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+            }
+        }
+
+        a {
+            color: rgb(255 255 255 / 80%);
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--ns-clr-white);
+            }
+        }
+    }
+
+    // the 2068 x 22 hero ruler, centred, at 30%
+    &-ruler {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 2068px;
+        height: 22px;
+        opacity: .3;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+}
+
+/*
+    breadcrumb-end
+*/

@@ -416,6 +416,38 @@
     }
 }
 
+// faq-2 on home 3: home 1's Big Shoulders for the questions, the form title and the contact name
+.ns-faq-2-area.is-style-3 {
+
+    .ns-faq-2-num,
+    .ns-faq-2-q {
+        font-family: var(--ns-font-2);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 28px;
+        letter-spacing: 0;
+    }
+
+    .ns-faq-2-item.is-open .ns-faq-2-q {
+        font-weight: 700;
+    }
+
+    .ns-faq-2-form-title,
+    .ns-faq-2-person-name {
+        font-family: var(--ns-font-2);
+        font-weight: 700;
+    }
+
+    .ns-faq-2-form-title {
+        font-size: 28px;
+        line-height: 30px;
+    }
+
+    .ns-faq-2-person-name {
+        font-size: 18px;
+    }
+}
+
 /*
     faq-end
 */

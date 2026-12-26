@@ -550,7 +550,8 @@
         color: rgb(255 255 255 / 80%);
     }
 
-    .ns-pr-btn-1 {
+    .ns-pr-btn-1,
+    .ns-pr-btn-3 {
         margin-top: 32px;
     }
 
@@ -873,6 +874,19 @@
         &:hover .arrow {
             transform: translate(6px, -6px);
         }
+    }
+}
+
+// portfolio-1 on home 3: the same section on the light #ececec ground; "Selected" / "- 2026" in grey
+.ns-portfolio-1-area.is-style-3 {
+    background-color: var(--ns-clr-bg-4);
+
+    .ns-portfolio-1-title .is-dim {
+        color: rgb(0 0 0 / 24%);
+    }
+
+    .ns-portfolio-1-more .ns-p-1 {
+        color: var(--ns-clr-p-2);
     }
 }
 

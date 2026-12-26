@@ -542,6 +542,55 @@
     }
 }
 
+// blog-1 on home 3: the same section in light — #ececec ground, white cards, dark copy
+.ns-blog-1-area.is-style-3 {
+    background-color: var(--ns-clr-bg-4);
+
+    .ns-blog-1-text {
+        color: var(--ns-clr-p-2);
+    }
+
+    .ns-blog-1-card {
+        background-color: var(--ns-clr-white);
+
+        &-title {
+            color: var(--ns-clr-black);
+        }
+
+        &-text {
+            color: var(--ns-clr-p-2);
+        }
+
+        // the side card's hover photo fades out to white under the copy
+        &.is-side .ns-blog-1-card-img::after {
+            background: linear-gradient(90deg, var(--ns-clr-white) 0%, rgb(255 255 255 / 80%) 50%, rgb(255 255 255 / 0%) 100%);
+        }
+    }
+
+    .ns-blog-1-tag {
+        background-color: rgb(253 63 0 / 10%);
+        color: var(--ns-clr-pr-1);
+    }
+
+    .ns-blog-1-date {
+        color: rgb(0 0 0 / 60%);
+    }
+
+    .ns-blog-1-author-name {
+        color: var(--ns-clr-black);
+    }
+
+    .ns-blog-1-arrow {
+        background-color: var(--ns-clr-bg-4);
+        color: var(--ns-clr-black);
+
+        &:hover {
+            background-color: var(--ns-clr-pr-1);
+            color: var(--ns-clr-white);
+        }
+    }
+}
+
 /*
     blog-end
 */

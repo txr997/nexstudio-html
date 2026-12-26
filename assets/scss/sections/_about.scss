@@ -132,7 +132,8 @@
     max-width: 500px;
     margin: 32px 0 0 var(--ns-about-col);
 
-    .ns-pr-btn-1 {
+    .ns-pr-btn-1,
+    .ns-pr-btn-3 {
         margin-top: 32px;
     }
 
@@ -498,7 +499,7 @@
         }
     }
 
-    // 317 x 318, 100 left / 58 above the photo
+    // 317 x 318, 100 left / 58 above the photo; it turns slowly and endlessly
     &-globe {
         position: absolute;
         top: -58px;
@@ -506,6 +507,11 @@
         width: 317px;
         height: 318px;
         pointer-events: none;
+        animation: ns-about-2-globe 40s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
 
         @media #{$xl, $lg, $md} {
             top: -50px;
@@ -914,6 +920,10 @@
             line-height: 24px;
         }
     }
+}
+
+@keyframes ns-about-2-globe {
+    to { transform: rotate(360deg); }
 }
 
 @keyframes ns-about-2-line {

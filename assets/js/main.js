@@ -209,6 +209,10 @@ function nsHero2Intro() {
 		bigChars = bigChars.concat(new SplitText(el, { type: "chars" }).chars);
 	});
 
+	// the vertical word letter by letter, in its reading order (it is turned 180deg, so x is across the column)
+	var vertical = area.querySelector(".ns-hero-2-word.is-vertical");
+	var vChars = vertical ? new SplitText(vertical, { type: "chars" }).chars : [];
+
 	var tl = gsap.timeline({
 		paused: true,
 		onComplete: function () {
@@ -220,7 +224,8 @@ function nsHero2Intro() {
 		.from(q(".ns-hero-2-bg-img"), { scale: 1.25, duration: 2.2, ease: "ease1" }, 0)
 		.from(q(".ns-hero-2-gallery"), { opacity: 0, x: -80, duration: 1.6, ease: "ease1" }, .1)
 		.from(q(".ns-hero-2-man img"), { yPercent: 100, duration: 1.7, ease: "ease1" }, .2)
-		.from(q(".ns-hero-2-word.is-vertical"), { opacity: 0, yPercent: 60, duration: 1.6, ease: "ease1" }, .3)
+		.from(vChars, { opacity: 0, xPercent: 120, filter: "blur(12px)", duration: 1.3, stagger: .07, ease: "ease1",
+			onComplete: function () { gsap.set(vChars, { clearProps: "filter" }); } }, .3)
 		.from(bigChars, { opacity: 0, yPercent: 60, duration: 1.4, stagger: .05, ease: "ease1" }, .35)
 		.from(split ? split.words : [], { yPercent: 110, duration: 1.2, stagger: .05, ease: "ease1" }, .5)
 		.from(q(".ns-hero-2-text"), { opacity: 0, y: 20, duration: 1.1, ease: "ease1" }, .9)
@@ -236,6 +241,80 @@ function nsHero2Intro() {
 }
 
 var nsHero2 = nsHero2Intro();
+
+// hero-3 card slider — every 4s the row slides one card on; the bars fill for the running card and stay full for the past ones
+function nsHero3Slider() {
+	var slider = document.querySelector(".ns-hero-3-slider");
+	if (!slider) return;
+
+	var track = slider.querySelector(".ns-hero-3-slider-track");
+	var bars = slider.querySelectorAll(".ns-hero-3-slider-bars span");
+	var count = slider.querySelectorAll(".ns-hero-3-slide").length;
+	var time = 4000;
+	var current = 0;
+
+	slider.style.setProperty("--slide-time", time / 1000 + "s");
+
+	var show = function (i) {
+		current = i;
+		var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+		track.style.transform = "translateX(calc(" + -i + " * (100% + " + gap + "px)))";
+		bars.forEach(function (bar, j) {
+			bar.classList.remove("is-active");
+			bar.classList.toggle("is-done", j < i);
+		});
+		void bars[i].offsetWidth; // restart the fill animation
+		bars[i].classList.add("is-active");
+	};
+
+	if (prefersReducedMotion() || count < 2) return;
+	setInterval(function () { show((current + 1) % count); }, time);
+	window.addEventListener("resize", function () { show(current); });
+}
+nsHero3Slider();
+
+// hero-3 intro (after the preloader): the photo wipes open from the left as it settles, the band stretches across, the
+// figure rises from the foot, the big words rise letter by letter out of their masks, then the copy, award, the talk ring
+// and the card slider come in
+function nsHero3Intro() {
+	var area = document.querySelector(".ns-hero-3-area");
+	if (!area || prefersReducedMotion()) return null;
+
+	var q = function (s) { return area.querySelectorAll(s); };
+
+	// each word clips its letters while they rise; the split is undone after
+	var words = q(".ns-hero-3-word");
+	var splits = Array.prototype.map.call(words, function (el) { return new SplitText(el, { type: "chars" }); });
+	gsap.set(words, { overflow: "hidden" });
+
+	var parts = q(".ns-hero-3-bg, .ns-hero-3-band, .ns-hero-3-text, .ns-hero-3-award, .ns-hero-3-award-laurel, .ns-hero-3-talk, .ns-hero-3-slider");
+
+	var tl = gsap.timeline({
+		paused: true,
+		onComplete: function () {
+			splits.forEach(function (s) { s.revert(); });
+			gsap.set(words, { clearProps: "overflow" });
+			gsap.set(parts, { clearProps: "clipPath,opacity,transform,transformOrigin" });
+		}
+	})
+		.fromTo(q(".ns-hero-3-bg"), { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" }, 0)
+		.from(q(".ns-hero-3-bg img"), { scale: 1.3, duration: 2.2, ease: "ease1" }, 0)
+		.from(q(".ns-hero-3-band"), { scaleX: 0, transformOrigin: "0% 50%", duration: 1.3, ease: "expo.inOut" }, .2)
+		.from(q(".ns-hero-3-man img"), { yPercent: 100, duration: 1.8, ease: "ease1" }, .3)
+		.from(splits.reduce(function (a, s) { return a.concat(s.chars); }, []), { yPercent: 110, duration: 1.2, stagger: .035, ease: "ease1" }, .45)
+		.from(q(".ns-hero-3-text"), { opacity: 0, y: 24, duration: 1.1, ease: "ease1" }, .9)
+		.from(q(".ns-hero-3-award"), { opacity: 0, y: 24, duration: 1.1, ease: "ease1" }, 1)
+		.from(q(".ns-hero-3-award-laurel"), { rotation: function (i) { return i ? 40 : -40; }, duration: 1.2, ease: "back.out(1.6)" }, 1)
+		.from(q(".ns-hero-3-talk"), { opacity: 0, scale: 0, rotation: -120, duration: 1.1, ease: "back.out(1.5)" }, 1.1)
+		.from(q(".ns-hero-3-slider"), { opacity: 0, x: 100, duration: 1.3, ease: "ease1" }, .9)
+		.from(q(".ns-hero-3-slide-img img"), { scale: 1.3, duration: 1.8, ease: "ease1" }, .9);
+
+	return {
+		start: function () { tl.play(); }
+	};
+}
+
+var nsHero3 = nsHero3Intro();
 
 
 /*
@@ -400,7 +479,7 @@ function nsPortfolio1Title() {
 		duration: 1.5,
 		stagger: .14,
 		ease: "ease1",
-		scrollTrigger: { trigger: title, start: "top 85%", once: true },
+		scrollTrigger: { trigger: title, start: "top 85%", toggleActions: "play none none none" },
 		onComplete: function () { gsap.set(words, { clearProps: "filter" }); }
 	});
 }
@@ -507,7 +586,7 @@ function nsGallery1() {
 	// 1) intro: clip + zoom, so it never touches the box / opacity the pin timeline drives
 	gsap.set(boxes, { clipPath: "inset(100% 0% 0% 0%)" });
 	gsap.set(photos, { scale: 1.3 });
-	gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 80%", once: true } })
+	gsap.timeline({ scrollTrigger: { trigger: stage, start: "top 80%", toggleActions: "play none none none" } })
 		.to(boxes, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "ease1", stagger: { each: .08, from: "center" } }, 0)
 		.to(photos, { scale: 1, duration: 1.6, ease: "ease1", stagger: { each: .08, from: "center" }, clearProps: "transform" }, 0);
 
@@ -663,6 +742,8 @@ function nsService2() {
 						pin: true,
 						scrub: .8,
 						invalidateOnRefresh: true,
+						// made after main-common.js's wa_char_rise triggers below it: refresh it first so they include its spacing
+						refreshPriority: 1,
 						onUpdate: function (self) {
 							var i = Math.round(self.progress * steps);
 							if (i !== current) activate(i);
@@ -677,6 +758,9 @@ function nsService2() {
 					});
 				}
 				scrolling.to({}, { duration: .2 }, steps - .2);
+
+				ScrollTrigger.sort();
+				ScrollTrigger.refresh();
 
 				return function () {
 					scrolling = null;
@@ -730,7 +814,7 @@ function nsPortfolio2() {
 				scale: 1.1,
 				duration: 1.4,
 				ease: "power3.out",
-				scrollTrigger: { trigger: item, start: "top 70%", once: true },
+				scrollTrigger: { trigger: item, start: "top 70%", toggleActions: "play none none none" },
 			});
 
 			// the fold spans the first .5 of 1.77, the tip-back the last .5 (reference timing). Each tween states its hinge
@@ -791,27 +875,67 @@ function nsVideo2() {
 }
 nsVideo2();
 
-// testimonial-2 — a thumb click (or every 6s) swaps the photo, the quote and the active bar
+// testimonial-2 — a thumb click (or every 6s) wipes the next photo up as its picture settles, fades the last quote out and
+// brings the new one in word by word, its name rising and stars popping. Scroll-in draws the grid and brings the parts in,
+// then starts the autoplay
 function nsTestimonial2() {
-	var wrap = document.querySelector(".ns-testimonial-2-wrap");
+	var area = document.querySelector(".ns-testimonial-2-area");
+	var wrap = area && area.querySelector(".ns-testimonial-2-wrap");
 	if (!wrap) return;
 
+	var reduced = prefersReducedMotion();
 	var thumbs = wrap.querySelectorAll(".ns-testimonial-2-thumb");
-	var groups = [thumbs, wrap.querySelectorAll(".ns-testimonial-2-bars span"),
-		wrap.querySelectorAll(".ns-testimonial-2-photo-item"), wrap.querySelectorAll(".ns-testimonial-2-slide")];
+	var bars = wrap.querySelectorAll(".ns-testimonial-2-bars span");
+	var photos = wrap.querySelectorAll(".ns-testimonial-2-photo-item");
+	var slides = wrap.querySelectorAll(".ns-testimonial-2-slide");
 	var current = 0;
 	var timer;
 
+	// the quote's words rise inside their clipped lines; the split is undone after, so the lines rewrap on resize
+	var slideIn = function (slide) {
+		var text = slide.querySelector(".ns-testimonial-2-text");
+		var split = new SplitText(text, { type: "lines,words" });
+		gsap.set(split.lines, { overflow: "hidden", paddingBottom: ".1em", marginBottom: "-.1em" });
+
+		return gsap.timeline({ onComplete: function () { split.revert(); } })
+			.fromTo(slide, { opacity: 1 }, { opacity: 1, duration: 0 }, 0)
+			.from(split.words, { yPercent: 110, duration: .9, stagger: .012, ease: "ease1" }, 0)
+			.from(slide.querySelectorAll(".ns-testimonial-2-name, .ns-testimonial-2-role"), { opacity: 0, y: 20, duration: .8, stagger: .08, ease: "ease1" }, .3)
+			.from(slide.querySelectorAll(".ns-testimonial-2-stars i"), { opacity: 0, scale: 0, duration: .6, stagger: .06, ease: "back.out(2)" }, .4);
+	};
+
 	var show = function (i) {
+		if (i === current) return;
+		var prev = current;
 		current = i;
-		groups.forEach(function (list) {
-			list.forEach(function (el, j) { el.classList.toggle("is-active", j === i); });
-		});
+
+		thumbs.forEach(function (el, j) { el.classList.toggle("is-active", j === i); });
+		bars.forEach(function (el, j) { el.classList.toggle("is-active", j === i); });
+
+		// photo: the last one stays under (is-prev) while the next wipes up over it
+		photos[prev].classList.add("is-prev");
+		photos[prev].classList.remove("is-active");
+		photos[i].classList.add("is-active");
+		gsap.timeline({ onComplete: function () { photos[prev].classList.remove("is-prev"); gsap.set(photos[i], { clearProps: "clipPath" }); } })
+			.fromTo(photos[i], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0)
+			.fromTo(photos[i].querySelector("img"), { scale: 1.35 }, { scale: 1, duration: 1.6, ease: "ease1" }, 0)
+			.to(photos[prev].querySelector("img"), { scale: 1.12, duration: 1.1, ease: "expo.inOut" }, 0)
+			.set(photos[prev].querySelector("img"), { scale: 1 });
+
+		// quote: the last one fades out as the next comes in on top of it
+		slides[prev].classList.add("is-prev");
+		slides[prev].classList.remove("is-active");
+		slides[i].classList.add("is-active");
+		gsap.to(slides[prev], { opacity: 0, duration: .35, ease: "power1.out", onComplete: function () {
+			slides[prev].classList.remove("is-prev");
+			gsap.set(slides[prev], { clearProps: "opacity" });
+		} });
+		slideIn(slides[i]);
 	};
 
 	var play = function () {
 		clearInterval(timer);
-		if (prefersReducedMotion()) return;
+		if (reduced) return;
 		timer = setInterval(function () { show((current + 1) % thumbs.length); }, 6000);
 	};
 
@@ -822,7 +946,39 @@ function nsTestimonial2() {
 		});
 	});
 
-	play();
+	if (reduced) return;
+
+	// the trust block has its own trigger (it sits above the grid): faces slide into their overlap, stars pop, the lines rise
+	var trust = area.querySelector(".ns-testimonial-2-trust");
+	if (trust) {
+		var tq = function (s) { return trust.querySelectorAll(s); };
+		gsap.timeline({
+			scrollTrigger: { trigger: trust, start: "top 85%", toggleActions: "play none none none" },
+			onComplete: function () { gsap.set(tq(".ns-testimonial-2-trust-face, .ns-testimonial-2-stars i, .ns-testimonial-2-trust-title, .ns-testimonial-2-trust-text"), { clearProps: "opacity,transform" }); }
+		})
+			.from(tq(".ns-testimonial-2-trust-face"), { opacity: 0, x: -40, scale: .6, duration: 1, stagger: .1, ease: "back.out(1.6)" }, 0)
+			.from(tq(".ns-testimonial-2-stars i"), { opacity: 0, scale: 0, rotation: -90, duration: .6, stagger: .07, ease: "back.out(2)" }, .35)
+			.from(tq(".ns-testimonial-2-trust-title"), { opacity: 0, y: 24, duration: .9, ease: "ease1" }, .55)
+			.from(tq(".ns-testimonial-2-trust-text"), { opacity: 0, y: 18, duration: .9, ease: "ease1" }, .7);
+	}
+
+	// scroll-in: the lines draw, the crosses come on, then thumbs, photo, card and the first quote
+	var q = function (s) { return area.querySelectorAll(s); };
+	var parts = q(".ns-testimonial-2-line, .ns-testimonial-2-spark, .ns-testimonial-2-thumb, .ns-testimonial-2-bars, .ns-testimonial-2-photo, .ns-testimonial-2-card");
+	gsap.set(slides[0], { opacity: 0 });
+
+	gsap.timeline({
+		scrollTrigger: { trigger: wrap, start: "top 75%", toggleActions: "play none none none" },
+		onComplete: function () { gsap.set(parts, { clearProps: "opacity,transform,transformOrigin" }); play(); }
+	})
+		.from(q(".ns-testimonial-2-line.is-h"), { scaleX: 0, transformOrigin: "0% 50%", duration: 1.4, stagger: .06, ease: "expo.inOut" }, 0)
+		.from(q(".ns-testimonial-2-line.is-v"), { scaleY: 0, transformOrigin: "50% 0%", duration: 1.4, stagger: .06, ease: "expo.inOut" }, .1)
+		.from(q(".ns-testimonial-2-spark"), { opacity: 0, duration: .6, stagger: .03, ease: "power1.out" }, .8)
+		.from(q(".ns-testimonial-2-thumb, .ns-testimonial-2-bars"), { opacity: 0, x: -30, duration: .9, stagger: .08, ease: "ease1" }, .5)
+		.from(q(".ns-testimonial-2-photo"), { opacity: 0, y: 60, duration: 1.2, ease: "ease1" }, .6)
+		.from(photos[0].querySelector("img"), { scale: 1.35, duration: 1.8, ease: "ease1" }, .6)
+		.from(q(".ns-testimonial-2-card"), { opacity: 0, x: 80, duration: 1.2, ease: "ease1" }, .7)
+		.add(function () { slideIn(slides[0]); }, 1.2);
 }
 nsTestimonial2();
 
@@ -842,7 +998,51 @@ function nsFaq2() {
 }
 nsFaq2();
 
-// footer-2 word — rises 40% while a mask opens from its foot, once, as the footer comes in
+// faq-2 — on scroll-in: the contact strip drops in, the photo settles, the form card slides in and fills field by field,
+// and the questions slide in from the right one after another
+function nsFaq2In() {
+	var wrap = document.querySelector(".ns-faq-2-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+
+	var q = function (s) { return wrap.querySelectorAll(s); };
+	var parts = q(".ns-faq-2-person, .ns-faq-2-visual, .ns-faq-2-form, .ns-faq-2-form-title, .ns-faq-2-field, .ns-faq-2-form-btn, .ns-faq-2-item");
+
+	gsap.timeline({
+		scrollTrigger: { trigger: wrap, start: "top 75%", toggleActions: "play none none none" },
+		onComplete: function () { gsap.set(parts, { clearProps: "opacity,transform" }); }
+	})
+		.from(q(".ns-faq-2-person"), { opacity: 0, y: -30, duration: 1, ease: "ease1" }, 0)
+		.from(q(".ns-faq-2-visual"), { opacity: 0, y: 60, duration: 1.2, ease: "ease1" }, .1)
+		.from(q(".ns-faq-2-visual-img img"), { scale: 1.3, duration: 1.8, ease: "ease1" }, .1)
+		.from(q(".ns-faq-2-form"), { opacity: 0, x: -60, duration: 1.1, ease: "ease1" }, .4)
+		.from(q(".ns-faq-2-form-title, .ns-faq-2-field, .ns-faq-2-form-btn"), { opacity: 0, y: 20, duration: .8, stagger: .07, ease: "ease1" }, .6)
+		.from(q(".ns-faq-2-item"), { opacity: 0, x: 60, duration: 1, stagger: .08, ease: "ease1" }, .2);
+}
+nsFaq2In();
+
+// blog-2 — on scroll-in: the copy and button slide up, the cards rise in turn, each picture settling from a zoom (on the img:
+// its wrapper keeps the css hover zoom), then the tags pop and the titles and meta fade up
+function nsBlog2() {
+	var wrap = document.querySelector(".ns-blog-2-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+
+	var q = function (s) { return wrap.querySelectorAll(s); };
+	var parts = q(".ns-blog-2-text, .ns-blog-2-btn, .ns-blog-2-card, .ns-blog-2-tag, .ns-blog-2-card-title, .ns-blog-2-card-meta");
+
+	gsap.timeline({
+		scrollTrigger: { trigger: wrap, start: "top 75%", toggleActions: "play none none none" },
+		onComplete: function () { gsap.set(parts, { clearProps: "opacity,transform" }); }
+	})
+		.from(q(".ns-blog-2-text, .ns-blog-2-btn"), { opacity: 0, y: 30, duration: 1, stagger: .12, ease: "ease1" }, .2)
+		.from(q(".ns-blog-2-card"), { opacity: 0, y: 80, duration: 1.2, stagger: .15, ease: "ease1" }, 0)
+		.from(q(".ns-blog-2-card-photo img"), { scale: 1.3, duration: 1.8, stagger: .15, ease: "ease1" }, 0)
+		.from(q(".ns-blog-2-tag"), { opacity: 0, scale: .5, duration: .7, stagger: .15, ease: "back.out(1.8)" }, .6)
+		.from(q(".ns-blog-2-card-title, .ns-blog-2-card-meta"), { opacity: 0, y: 20, duration: .9, stagger: .08, ease: "ease1" }, .5);
+}
+nsBlog2();
+
+// footer-2 word — tied to the scroll: rises 40% while a mask opens from its foot as the footer comes up the screen, from
+// its entry until its top reaches 25% (scrubbed, so it can't play out unseen)
 function nsFooter2Word() {
 	var word = document.querySelector(".ns-footer-2-word");
 	if (!word || prefersReducedMotion()) return;
@@ -853,13 +1053,136 @@ function nsFooter2Word() {
 			yPercent: 0,
 			opacity: 1,
 			clipPath: "inset(0% 0% 0% 0%)",
-			duration: 1.6,
-			ease: "ease1",
-			scrollTrigger: { trigger: ".ns-footer-2-area", start: "top 80%", once: true },
+			ease: "none",
+			scrollTrigger: { trigger: ".ns-footer-2-area", start: "top bottom", end: "top 25%", scrub: 1 },
 		}
 	);
 }
 nsFooter2Word();
+
+// footer-2 newsletter card — slides in 100px from the right, once, as it scrolls into view
+function nsFooter2News() {
+	var card = document.querySelector(".ns-footer-2-news");
+	if (!card || prefersReducedMotion()) return;
+
+	gsap.from(card, {
+		opacity: 0,
+		x: 100,
+		duration: 1.2,
+		ease: "ease1",
+		scrollTrigger: { trigger: card, start: "top 85%", toggleActions: "play none none none" },
+		onComplete: function () { gsap.set(card, { clearProps: "opacity,transform" }); }
+	});
+}
+nsFooter2News();
+
+// client-2 — the cells rise in a wave across the grid (left to right, row by row), each logo sharpening from a blur
+function nsClient2Grid() {
+	var grid = document.querySelector(".ns-client-2-grid");
+	if (!grid || prefersReducedMotion()) return;
+
+	var cells = grid.querySelectorAll(".ns-client-2-item");
+	var logos = grid.querySelectorAll(".ns-client-2-logo");
+
+	gsap.timeline({ scrollTrigger: { trigger: grid, start: "top 80%", toggleActions: "play none none none" } })
+		.from(cells, { opacity: 0, y: 50, duration: 1.1, stagger: { each: .08, grid: "auto", from: "start" }, ease: "ease1",
+			onComplete: function () { gsap.set(cells, { clearProps: "opacity,transform" }); } }, 0)
+		.from(logos, { opacity: 0, scale: .8, filter: "blur(10px)", duration: 1, stagger: .08, ease: "ease1",
+			onComplete: function () { gsap.set(logos, { clearProps: "filter,transform" }); } }, .2);
+}
+nsClient2Grid();
+
+// about-2 — on scroll-in: the photo rises as its picture settles from a zoom, the copy and button slide up, the pill photo
+// swings in, then the three cards rise one after another. Only transforms / opacity: the pieces keep their clip-path corners
+function nsAbout2() {
+	var wrap = document.querySelector(".ns-about-2-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+
+	var q = function (s) { return wrap.querySelectorAll(s); };
+	var parts = q(".ns-about-2-img, .ns-about-2-text, .ns-about-2-btn, .ns-about-2-pills, .ns-about-2-card");
+
+	gsap.timeline({
+		scrollTrigger: { trigger: wrap, start: "top 75%", toggleActions: "play none none none" },
+		onComplete: function () { gsap.set(parts, { clearProps: "opacity,transform" }); }
+	})
+		.from(q(".ns-about-2-img"), { opacity: 0, y: 80, duration: 1.4, ease: "ease1" }, 0)
+		.from(q(".ns-about-2-img img"), { scale: 1.3, duration: 1.8, ease: "ease1" }, 0)
+		.from(q(".ns-about-2-text"), { opacity: 0, y: 30, duration: 1.1, ease: "ease1" }, .2)
+		.from(q(".ns-about-2-btn"), { opacity: 0, y: 30, duration: 1.1, ease: "ease1" }, .35)
+		.from(q(".ns-about-2-pills"), { opacity: 0, scale: .7, rotation: -12, duration: 1.4, ease: "ease1" }, .25)
+		.from(q(".ns-about-2-card"), { opacity: 0, y: 60, duration: 1.1, stagger: .12, ease: "ease1" }, .45);
+}
+nsAbout2();
+
+// portfolio-2 word — the photo pill opens from its middle as its picture settles; "PR" and "JECTS" part from the centre,
+// letter by letter, once, on scroll-in
+function nsPortfolio2Word() {
+	var word = document.querySelector(".ns-portfolio-2-word");
+	if (!word || prefersReducedMotion()) return;
+
+	var spans = word.querySelectorAll(":scope > span");
+	var left = spans[0] ? new SplitText(spans[0], { type: "chars" }).chars : [];
+	var right = spans[1] ? new SplitText(spans[1], { type: "chars" }).chars : [];
+	var pill = word.querySelector(".ns-portfolio-2-word-img");
+
+	gsap.timeline({
+		scrollTrigger: { trigger: word, start: "top 85%", toggleActions: "play none none none" },
+		onComplete: function () { if (pill) gsap.set(pill, { clearProps: "clipPath" }); }
+	})
+		.fromTo(pill, { clipPath: "inset(0% 50% 0% 50% round 220px)" },
+			{ clipPath: "inset(0% 0% 0% 0% round 220px)", duration: 1.3, ease: "expo.inOut" }, 0)
+		.from(pill ? pill.querySelector("img") : [], { scale: 1.5, duration: 1.8, ease: "ease1" }, 0)
+		.from(left, { opacity: 0, xPercent: 100, duration: 1.2, stagger: { each: .07, from: "end" }, ease: "ease1" }, .35)
+		.from(right, { opacity: 0, xPercent: -100, duration: 1.2, stagger: .07, ease: "ease1" }, .35);
+}
+nsPortfolio2Word();
+
+// choose-2 — on scroll-in: the photo slides in as its picture settles, the copy fades up, the cards rise in turn, then the
+// project shots fan out of a stack, the faces pop in and the feature rows slide in from the right
+function nsChoose2() {
+	var box = document.querySelector(".ns-choose-2-box");
+	if (!box || prefersReducedMotion()) return;
+
+	var q = function (s) { return box.querySelectorAll(s); };
+	var parts = q(".ns-choose-2-img, .ns-choose-2-text, .ns-choose-2-card, .ns-choose-2-demos, .ns-choose-2-avatar, .ns-choose-2-feature");
+
+	gsap.timeline({
+		scrollTrigger: { trigger: box, start: "top 75%", toggleActions: "play none none none" },
+		onComplete: function () { gsap.set(parts, { clearProps: "opacity,transform" }); }
+	})
+		.from(q(".ns-choose-2-img"), { opacity: 0, x: 80, duration: 1.4, ease: "ease1" }, 0)
+		.from(q(".ns-choose-2-img img"), { scale: 1.3, duration: 1.8, ease: "ease1" }, 0)
+		.from(q(".ns-choose-2-text"), { opacity: 0, y: 30, duration: 1.1, ease: "ease1" }, .2)
+		.from(q(".ns-choose-2-card"), { opacity: 0, y: 70, duration: 1.1, stagger: .1, ease: "ease1" }, .3)
+		.from(q(".ns-choose-2-demos"), { opacity: 0, yPercent: 30, scale: .6, duration: 1.1, ease: "back.out(1.4)" }, .8)
+		.from(q(".ns-choose-2-avatar"), { opacity: 0, scale: .4, duration: .8, stagger: .07, ease: "back.out(1.8)" }, .9)
+		.from(q(".ns-choose-2-feature"), { opacity: 0, x: 60, duration: 1, stagger: .08, ease: "ease1" }, .7);
+}
+nsChoose2();
+
+// award-2 — 992+, where it sits beside the list: the photo drifts down with the scroll until its foot meets the list's
+// last row (scrubbed; the distance is measured on each refresh)
+function nsAward2Img() {
+	var wrap = document.querySelector(".ns-award-2-wrap");
+	var img = wrap && wrap.querySelector(".ns-award-2-img");
+	if (!img || prefersReducedMotion()) return;
+
+	// measured without touching the photo (a set inside ScrollTrigger's refresh breaks it): its rest position = now - y
+	var dist = function () {
+		var list = wrap.querySelector(".ns-award-2-list");
+		var restBottom = img.getBoundingClientRect().bottom - (gsap.getProperty(img, "y") || 0);
+		return Math.max(0, list.getBoundingClientRect().bottom - restBottom);
+	};
+
+	gsap.matchMedia().add("(min-width: 992px)", function () {
+		gsap.to(img, {
+			y: dist,
+			ease: "none",
+			scrollTrigger: { trigger: wrap, start: "top 60%", end: "bottom 60%", scrub: .8, invalidateOnRefresh: true }
+		});
+	});
+}
+nsAward2Img();
 
 // cta-2 — 1200+: the stage sticks; one by one the cards leave the stack in an arc, tilting on the way, and land scattered
 // round the running title (scrubbed), then hold. Static below
@@ -929,7 +1252,7 @@ function nsFooter1Brand() {
 	var chars = new SplitText(el.querySelector(".ns-footer-1-brand-word"), { type: "chars" }).chars;
 	gsap.fromTo(chars, { yPercent: 110, opacity: 0 }, {
 		yPercent: 0, opacity: 1, duration: 1.2, stagger: .06, ease: "ease1",
-		scrollTrigger: { trigger: el, start: "top 85%", once: true }
+		scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" }
 	});
 }
 nsFooter1Brand();
@@ -945,7 +1268,7 @@ function nsClient1Glow() {
 		ScrollTrigger.create({
 			trigger: el,
 			start: el.classList.contains("ns-client-1-area") ? "top 85%" : "bottom 95%",
-			once: true,
+			toggleActions: "play none none none",
 			onEnter: function () {
 				el.classList.add("is-inview");
 			}
@@ -965,7 +1288,7 @@ function nsAbout1Features() {
 		gsap.set(inner, { opacity: 0, y: 40 });
 
 		gsap.timeline({
-			scrollTrigger: { trigger: wrap, start: "top 85%", once: true },
+			scrollTrigger: { trigger: wrap, start: "top 85%", toggleActions: "play none none none" },
 			onComplete: function () {
 				gsap.set(cards, { clearProps: "clipPath" });
 				gsap.set(inner, { clearProps: "transform,opacity" });
@@ -979,6 +1302,7 @@ function nsAbout1Features() {
 function afterPreloader() {
 	if (nsHero1) nsHero1.start();
 	if (nsHero2) nsHero2.start();
+	if (nsHero3) nsHero3.start();
 
 	// set up after the preloader so a band already on screen still plays its glow
 	nsClient1Glow();

@@ -919,6 +919,547 @@
     }
 }
 
+// hero-3 — 1090 tall at 1920, laid out off the centre line and scaled by --s: the big words up top, a ticker band at 522,
+// the office photo under it with a glass card slider, the hooded figure over all of it on the left
+.ns-hero-3-area {
+    --s: 1;
+    --y0: 0px;
+
+    position: relative;
+    height: calc(var(--y0) + 1090px * var(--s));
+    background-color: var(--ns-clr-bg-4);
+    overflow: hidden;
+
+    // the header does not scale, so the layout drops a little as it shrinks to keep clear of it
+    @media #{$xxxl} {
+        --s: .9;
+        --y0: 24px;
+    }
+    @media #{$xxl} {
+        --s: .8;
+        --y0: 50px;
+    }
+    // at most viewport / 1920, so the 1920 layout never runs off the sides
+    @media #{$xl} {
+        --s: .58;
+        --y0: 72px;
+    }
+    @media #{$lg} {
+        --s: .5;
+        --y0: 80px;
+    }
+    // stacked: the words, the band, then the photo with the figure on it
+    @media #{$md, $xs} {
+        --s: .5;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding-top: 160px;
+    }
+    @media #{$xs} {
+        --s: .36;
+
+        padding-top: 130px;
+    }
+}
+
+.ns-hero-3 {
+
+    // 1568 x 508 from 352 in
+    &-bg {
+        position: absolute;
+        top: calc(var(--y0) + 582px * var(--s));
+        left: calc(50% - 608px * var(--s));
+        right: 0;
+        height: calc(508px * var(--s));
+
+        @media #{$md, $xs} {
+            position: relative;
+            top: auto;
+            left: auto;
+            order: 7;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+        }
+    }
+
+    // 60 tall, grad-1, Big Shoulders 600 24 caps with a fan between
+    &-band {
+        position: absolute;
+        top: calc(var(--y0) + 522px * var(--s));
+        left: 0;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        height: 60px;
+        background: var(--ns-grad-1);
+        overflow: hidden;
+
+        @media #{$lg} {
+            height: 48px;
+        }
+        @media #{$md, $xs} {
+            position: relative;
+            top: auto;
+            order: 6;
+            width: 100%;
+            height: 48px;
+            margin-top: 50px;
+        }
+
+        &-track {
+            display: flex;
+            width: max-content;
+            animation: ns-hero-3-band 40s linear infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        &-set {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-right: 20px;
+
+            i {
+                font-size: 22px;
+                line-height: 1;
+                color: var(--ns-clr-black);
+            }
+
+            span {
+                font-family: var(--ns-font-2);
+                font-size: 24px;
+                font-weight: 600;
+                line-height: 1;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                white-space: nowrap;
+                color: var(--ns-clr-white);
+
+                @media #{$lg, $md, $xs} {
+                    font-size: 20px;
+                }
+            }
+        }
+    }
+
+    &-title {
+        margin: 0;
+
+        @media #{$md, $xs} {
+            display: contents;
+        }
+    }
+
+    // Big Shoulders 800 172, caps; the box is the 138 cap height
+    &-word {
+        position: absolute;
+        font-family: var(--ns-font-2);
+        font-size: calc(172px * var(--s));
+        font-weight: 800;
+        line-height: .8;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--ns-clr-black);
+
+        &.is-digital {
+            top: calc(var(--y0) + 152px * var(--s));
+            right: calc(50% - 37px * var(--s));
+        }
+
+        &.is-agency {
+            top: calc(var(--y0) + 152px * var(--s));
+            right: calc(50% - 919px * var(--s));
+            color: var(--ns-clr-pr-2);
+        }
+
+        &.is-nexstudio {
+            top: calc(var(--y0) + 325px * var(--s));
+            right: calc(50% - 919px * var(--s));
+        }
+
+        @media #{$md, $xs} {
+            position: static;
+            font-size: 96px;
+            line-height: .85;
+
+            @media #{$xs} {
+                font-size: 58px;
+            }
+
+
+            &.is-digital {
+                order: 1;
+            }
+
+            &.is-agency {
+                order: 2;
+            }
+
+            &.is-nexstudio {
+                order: 3;
+            }
+        }
+    }
+
+    &-text {
+        position: absolute;
+        top: calc(var(--y0) + 165px * var(--s));
+        left: calc(50% + 65px * var(--s));
+        width: calc(367px * var(--s));
+        margin: 0;
+        font-family: var(--ns-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(0 0 0 / 80%);
+
+        // the 367 column shrinks with --s, the type a little less: keeps it to four lines, clear of the talk ring
+        @media #{$xxxl} {
+            font-size: 17px;
+            line-height: 26px;
+        }
+        @media #{$xxl} {
+            font-size: 15px;
+            line-height: 23px;
+        }
+        @media #{$xl} {
+            font-size: 12px;
+            line-height: 17px;
+        }
+        // no room between the words and the ring at this scale
+        @media #{$lg} {
+            display: none;
+        }
+        @media #{$md, $xs} {
+            position: static;
+            order: 4;
+            width: auto;
+            max-width: 480px;
+            margin: 24px 20px 0;
+            font-size: 16px;
+            line-height: 26px;
+            text-align: center;
+        }
+    }
+
+    // the laurels and logos are home 1's white svgs, darkened for the light ground
+    &-award {
+        position: absolute;
+        top: calc(var(--y0) + 353px * var(--s));
+        left: calc(50% - 241px * var(--s));
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        // sized with the layout, so it stays clear of the talk ring
+        transform: scale(var(--s));
+        transform-origin: 0 0;
+
+        @media #{$md, $xs} {
+            position: static;
+            order: 5;
+            margin-top: 28px;
+            transform: none;
+        }
+
+        &-laurel {
+            flex: none;
+            width: 38px;
+            height: 84px;
+            filter: brightness(.6);
+
+            &.is-right {
+                transform: scaleX(-1);
+            }
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            width: 208px;
+            padding-bottom: 12px;
+        }
+
+        &-link {
+            font-family: var(--ns-font-1);
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 22px;
+            color: var(--ns-clr-pr-2);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color .3s ease;
+
+            &:hover {
+                color: var(--ns-clr-black);
+            }
+        }
+
+        &-logos {
+            width: 208px;
+            height: 23px;
+            filter: invert(1);
+        }
+    }
+
+    // 160 ring, 4px #fb4d26; the 36 dot circles its rim
+    &-talk {
+        position: absolute;
+        top: calc(var(--y0) + 315px * var(--s));
+        left: calc(50% + 87px * var(--s));
+        display: grid;
+        place-items: center;
+        width: calc(160px * var(--s));
+        height: calc(160px * var(--s));
+        border: 4px solid var(--ns-clr-pr-2);
+        border-radius: 50%;
+        background-color: var(--ns-clr-bg-4);
+        overflow: hidden;
+        transition: background-color .4s ease;
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+
+        &-text {
+            font-family: var(--ns-font-2);
+            font-size: calc(32px * var(--s));
+            font-weight: 700;
+            line-height: 1.1;
+            text-align: center;
+            text-transform: uppercase;
+            color: var(--ns-clr-black);
+            transition: color .4s ease;
+        }
+
+        // the dot rides a full-size layer that turns; it starts at the bottom-right (figma: 105 / 124). The ring clips it,
+        // so it never shows outside the circle
+        &-dot {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            transform: rotate(0deg);
+            animation: ns-hero-3-orbit 8s linear infinite;
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 6%;
+                bottom: 6%;
+                width: 22.5%;
+                height: 22.5%;
+                border-radius: 50%;
+                background-color: var(--ns-clr-pr-2);
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        &:hover {
+            background-color: var(--ns-clr-pr-2);
+
+            .ns-hero-3-talk-text {
+                color: var(--ns-clr-white);
+            }
+
+            .ns-hero-3-talk-dot::before {
+                background-color: var(--ns-clr-black);
+            }
+        }
+    }
+
+    // 368 x 468 glass box, white 6% over an 8px blur, 16 radius; the cards sit 16 in
+    &-slider {
+        position: absolute;
+        top: calc(var(--y0) + 602px * var(--s));
+        left: calc(50% + 572px * var(--s));
+        z-index: 3;
+        width: calc(368px * var(--s));
+        height: calc(468px * var(--s));
+        padding: calc(16px * var(--s));
+        // no backdrop-filter here: it would make this box the cards' backdrop, and their 32px blur would miss the photo
+        border-radius: 16px;
+        background-color: rgb(255 255 255 / 6%);
+
+        @media #{$md, $xs} {
+            display: none;
+        }
+
+        // figma's 2px gradient stroke: white top-left, through faint pinks, to #fb4d26 bottom-right (a masked ring)
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            padding: 2px;
+            border-radius: inherit;
+            background: linear-gradient(130deg, #ffffff 0%, rgb(240 208 212 / 16%) 21%, rgb(199 81 94 / 16%) 67%, #fb4d26 100%);
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        // four 71 x 3 bars over the cards, 4 apart; the running one fills white
+        &-bars {
+            position: absolute;
+            top: calc(40px * var(--s));
+            left: calc(36px * var(--s));
+            right: calc(36px * var(--s));
+            z-index: 2;
+            display: flex;
+            gap: 4px;
+
+            span {
+                position: relative;
+                flex: 1;
+                height: 3px;
+                border-radius: 4px;
+                background-color: rgb(255 255 255 / 28%);
+                overflow: hidden;
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background-color: var(--ns-clr-white);
+                    transform: scaleX(0);
+                    transform-origin: 0 50%;
+                }
+
+                &.is-done::after {
+                    transform: scaleX(1);
+                }
+
+                &.is-active::after {
+                    animation: ns-hero-3-bar var(--slide-time, 4s) linear forwards;
+                }
+            }
+        }
+
+        &-view {
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        // the cards in a row, 36 apart; main.js slides it a card at a time
+        &-track {
+            display: flex;
+            gap: calc(36px * var(--s));
+            height: 100%;
+            transition: transform 1s cubic-bezier(.65, 0, .35, 1);
+        }
+    }
+
+    // 336 x 436: black at 32% over a 32px blur of the photo behind (figma), the picture at 90%, a #1b0d0c fade under the copy
+    &-slide {
+        position: relative;
+        flex: none;
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        background-color: rgb(0 0 0 / 32%);
+        backdrop-filter: blur(32px);
+        overflow: hidden;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 53%;
+            background: linear-gradient(180deg, transparent 0%, #1b0d0c 100%);
+        }
+
+        &-img {
+            position: absolute;
+            inset: 0;
+            opacity: .9;
+        }
+
+        &-body {
+            position: absolute;
+            left: calc(33px * var(--s));
+            right: calc(27px * var(--s));
+            bottom: calc(28px * var(--s));
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: calc(12px * var(--s));
+        }
+
+        &-num {
+            font-family: var(--ns-font-2);
+            font-size: calc(80px * var(--s));
+            font-weight: 600;
+            line-height: .85;
+            letter-spacing: -3px;
+            color: var(--ns-clr-white);
+
+            span {
+                color: rgb(255 255 255 / 56%);
+            }
+        }
+
+        &-text {
+            margin: 0;
+            font-family: var(--ns-font-1);
+            font-size: 18px;
+            line-height: 28px;
+            color: rgb(255 255 255 / 72%);
+
+            @media #{$xxl, $xl, $lg} {
+                font-size: 14px;
+                line-height: 21px;
+            }
+        }
+    }
+
+    // 1373 x 1119, its right edge 79px left of centre (the glasses end at ~690 like figma), on the bottom edge, over everything
+    &-man {
+        position: absolute;
+        right: calc(50% + 79px * var(--s));
+        bottom: 0;
+        z-index: 4;
+        width: calc(1373px * var(--s));
+        aspect-ratio: 1373 / 1119;
+        pointer-events: none;
+
+        @media #{$md, $xs} {
+            right: auto;
+            left: 50%;
+            width: 110%;
+            transform: translateX(-60%);
+        }
+    }
+}
+
+@keyframes ns-hero-3-band {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes ns-hero-3-orbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ns-hero-3-bar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
 /*
     hero-end
 */
